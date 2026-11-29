@@ -252,7 +252,6 @@ Run /municipal-governance:grant-radar for [municipality]. Watch [priority areas/
 - `statehouse-monitor` - discovers state/federal funding changes
 - `budget-review` - evaluates match and recurring cost exposure
 - `agenda-watcher` - catches authorization items on upcoming agendas
-- `skill-qa` - checks provenance, freshness, and external-action gates
 
 ## Notes
 

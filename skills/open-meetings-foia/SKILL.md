@@ -1,22 +1,21 @@
 ---
 description: >
-  This skill should be used when the user needs to understand public meeting
-  requirements, open records laws, or transparency compliance. Triggers include
-  any mention of Open Meetings Act, FOIA, public records, executive session,
+  This skill should be used when the user wants plain-language orientation on
+  public meeting laws, open records (FOIA) frameworks, or questions to confirm
+  with their clerk, FOIA officer, or municipal attorney. Triggers include any
+  mention of Open Meetings Act, FOIA, public records, executive session,
   closed session, meeting notice, or public access to government information.
 ---
 
-# Open Meetings and FOIA
+# Open Meetings and FOIA (Procedural Orientation)
 
-## State-Specific Requirements
+## Scope and Legal Boundary
 
-This skill provides general frameworks for open meetings and public records compliance. **Before providing any compliance guidance, you MUST read `state-references/{STATE}.md`** (where {STATE} is the state abbreviation from `municipal.local.md`, e.g., `state-references/IL.md` for Illinois). Do not give generic "varies by state" answers when a state reference exists — read it and cite the specific statutes, deadlines, and penalties.
+This skill provides **procedural orientation and checklists of questions to confirm with your municipal clerk, FOIA officer, or municipal attorney**. It is **not** an automated Open Meetings Act (OMA) or FOIA compliance checker and cannot certify that a notice, agenda, closed-session motion, or FOIA response complies with state law.
 
-Check the state reference freshness metadata (`last_verified`, `freshness_window_days`, `verified_against`) before relying on notice periods, closed-session exceptions, FOIA deadlines, penalties, retention rules, or appeal procedures. If the reference is missing, stale, or lacks metadata, treat it as background only and recommend verification against current statutes, the clerk/FOIA officer, or municipal attorney before giving compliance-ready guidance.
+Before discussing state-specific procedures, read `state-references/{STATE}.md` (using the state abbreviation from `municipal.local.md`, e.g., `state-references/IL.md`). Check its freshness metadata (`last_verified`, `freshness_window_days`, `status`, `verified_against`). If the state reference is missing, lacks metadata, or is past its freshness window, treat it as background orientation only and direct the official to confirm exact notice periods, closed-session exceptions, FOIA deadlines, and retention rules against current statutes and with qualified legal counsel.
 
-**The state reference is mandatory for compliance guidance.** Open meetings and FOIA requirements vary dramatically by state — deadlines, notice periods, closed session exceptions, penalty structures, and recording requirements are all state-specific. Generic guidance without state-specific statutory backing is insufficient for compliance purposes.
-
-**This is the highest-liability skill in the plugin.** Errors in compliance guidance can expose officials to criminal misdemeanor liability and civil penalties. Always verify against the state reference document and recommend attorney review for compliance decisions.
+Violations of open-meetings or public-records laws can void municipal actions or create statutory liability. Always frame guidance here as preparation for staff, clerk, or attorney review — never as a legal determination.
 
 ## Overview
 

@@ -5,17 +5,15 @@ reference_metadata:
   jurisdiction: Illinois
   last_verified: 2026-03-01
   freshness_window_days: 180
+  status: orientation_only_past_freshness_window
   covers_legislation_through: SB 243 (effective January 1, 2026)
   verified_against:
-    - Illinois Compiled Statutes
+    - Illinois Compiled Statutes (March 2026 review)
     - Illinois General Assembly SB 243 materials
-  verification_note: Exact review day was not recorded; date reflects the existing March 2026 review marker.
+  verification_note: Last reviewed March 2026 (past its 180-day freshness window). Treat statutory citations, deadlines, thresholds, and pending legislation as background orientation only until verified against current ILCS and confirmed with the municipal clerk or attorney.
 ```
 
-> **Important**: This reference compiles Illinois statutory requirements, deadlines, and thresholds relevant to municipal governance. It is maintained as a research document, not legal advice. All statutory citations, dollar amounts, and procedural requirements should be verified against current Illinois Compiled Statutes and with qualified legal counsel before relying on them for compliance decisions.
->
-> **Last reviewed**: March 2026
-> **Covers legislation through**: SB 243 (effective January 1, 2026)
+> **Orientation Reference Only (Last Reviewed March 2026):** This document compiles Illinois statutory structure, deadlines, and thresholds for background orientation — it is **not legal advice** and is **past its 180-day verification window**. Before acting on any statutory citation, dollar threshold, notice period, or pending bill, verify against the current Illinois Compiled Statutes (`ilga.gov`) and confirm with your municipal clerk, FOIA officer, or municipal attorney.
 
 ---
 
@@ -39,7 +37,7 @@ Non-home-rule municipalities possess **only**:
 2. Powers **incident** to those expressly granted
 3. Powers **indispensable** to the declared purposes of the municipality
 
-**This is the controlling legal framework for the target audience** (~15,000 population municipalities). Every action by a non-home-rule municipality must have identifiable statutory authority. Recommendations permissible for home rule municipalities may exceed a non-home-rule municipality's legal authority.
+**Always check the municipality's home-rule status in `municipal.local.md` first.** Every action by a non-home-rule municipality must have identifiable statutory authority. Recommendations permissible for home rule municipalities may exceed a non-home-rule municipality's legal authority.
 
 ### Intergovernmental Authority (Article VII, §10)
 
@@ -254,8 +252,7 @@ The Property Tax Extension Limitation Law limits year-to-year property tax **ext
 
 - **Limit**: Lesser of **5% or the CPI increase**
 - **Geographic scope**: Applies in **39 of 102** Illinois counties
-- **Home rule exemption**: Home rule municipalities (population >25,000) are **exempt** from PTELL
-- A ~15,000-population non-home-rule municipality in a PTELL county is subject to these limitations
+- **Home rule exemption**: Home rule municipalities (population >25,000 or by referendum) are **exempt** from PTELL; non-home-rule municipalities in PTELL counties are subject to these limitations
 
 ### Truth in Taxation Act (35 ILCS 200/18-55 through 18-100)
 
@@ -348,7 +345,7 @@ Any ordinance analysis involving land use decisions should evaluate against thes
 
 ### Small Municipality Planning Context
 
-- Many municipalities at ~15,000 population operate **without dedicated planning staff**
+- Many smaller municipalities operate **without dedicated planning staff**
 - Common staffing model: consulting planners, municipal attorneys handling zoning administration, regional planning commission technical assistance, volunteer plan commission members
 - **CMAP** and other regional planning councils provide direct technical assistance
 - Comprehensive plan costs typically range from **$25,000-$100,000+** using consultants
@@ -371,7 +368,7 @@ Any ordinance analysis involving land use decisions should evaluate against thes
 - **Governmental Joint Purchasing Act (30 ILCS 525)**: Enables cooperative procurement across governmental units
 - Illinois state cooperative contracts available
 - National programs: **NASPO ValuePoint**, **U.S. Communities** / **OMNIA Partners**
-- Cooperative purchasing is the **most cost-effective procurement strategy** for municipalities at the ~15,000-population tier — reduces procurement overhead and leverages economies of scale
+- Cooperative purchasing is often a cost-effective procurement strategy for smaller and mid-sized municipalities — reducing procurement overhead and leveraging economies of scale
 - **ICMA staffing model** for small municipalities: one IT generalist plus specialized contractors for complex tasks
 
 ---
@@ -433,9 +430,8 @@ Any ordinance analysis involving land use decisions should evaluate against thes
 - **NIU Center for Governmental Studies** — Houses ILCMA secretariat; provides direct support to Illinois local governments
 - **Regional planning commissions** — Technical assistance for zoning, land use, transportation planning
 
-### Staffing Context for Target Audience (~15,000 Population)
+### Staffing Context for Smaller Municipalities (No Dedicated Specialists)
 
-- Staff typically wear multiple hats; dedicated specialists in IT, planning, and policy analysis are rare
-- Most commonly outsourced functions: engineering, legal services, IT/managed services, planning and zoning, building inspection, financial auditing
-- Typical operating budget: approximately **$15-25M**; IT spending ~2-5% ($300K-$1.25M)
-- NLC reports local government employment declined by **300,000+ workers** between March 2020 and March 2022, intensifying staffing pressures
+- In smaller municipalities, staff often wear multiple hats; dedicated specialists in IT, planning, and policy analysis may be limited or shared
+- Commonly outsourced functions: engineering, legal services, IT/managed services, planning and zoning, building inspection, financial auditing
+- Check `municipal.local.md` for the municipality's actual population, operating budget, and staffing capacity rather than assuming a default size tier

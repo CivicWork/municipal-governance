@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a **Claude AI plugin** (`municipal-governance`, v0.6.0) for local government officials and staff, designed to work for **any US municipality**. Built by Dustin Good, sitting Elgin Illinois Councilmember and creator of CivicAide, PolicyAide, and CivicWork.Ai.
 
-It provides automated workflows for ordinance analysis, meeting preparation, policy research, budget review, constituent communications, agenda synthesis, intergovernmental scanning, vendor evaluation, meeting close-out, PolicyAide sync, skill quality review, and watcher workflows for agendas, statehouse activity, vendor renewals, grants, and council follow-ups.
+It provides automated workflows for ordinance analysis, meeting preparation, policy research, budget review, constituent communications, agenda synthesis, intergovernmental scanning, vendor evaluation, meeting close-out, and watcher workflows for agendas, statehouse activity, vendor renewals, grants, and council follow-ups.
 
 **Key characteristic**: This is a prompt/workflow-based plugin using Markdown and JSON configuration — not compiled code. There are no build steps, tests, or linting tools.
 
@@ -15,7 +15,8 @@ It provides automated workflows for ordinance analysis, meeting preparation, pol
 ```
 .
 ├── agents/             # 3 utility agents (setup-municipality, setup-project, setup-official)
-├── skills/             # 27 skills: 16 workflow commands + 11 domain expertise modules
+├── skills/             # 25 skills: 14 workflow commands + 11 domain expertise modules
+├── docs/               # Internal maintainer docs (SKILL_QA_CHECKLIST.md, frontier-tuning-todo-2026-11-08.md)
 ├── templates/          # Starter watcher memory templates for project workspaces
 ├── state-references/   # State-specific statutory requirements (IL.md, etc.)
 ├── hooks/              # Event hooks (SessionStart config check)
@@ -39,7 +40,7 @@ It provides automated workflows for ordinance analysis, meeting preparation, pol
 
 **Skills** (`/skills/*/SKILL.md`) form two tiers of domain expertise, all in the same directory format:
 
-1. **Workflow Skills** (16): User-facing workflows invoked via `/municipal-governance:*`. Each workflow skill:
+1. **Workflow Skills** (14): User-facing workflows invoked via `/municipal-governance:*`. Each workflow skill:
    - **Scopes the work first** — brief questions to focus depth and identify what the user actually needs (see "Scope" step)
    - Loads `municipal.local.md` configuration
    - References specific domain skills via `## Skills Referenced` section
@@ -56,7 +57,7 @@ It provides automated workflows for ordinance analysis, meeting preparation, pol
    - `## Municipal Configuration` listing relevant `municipal.local.md` fields
    - Three domain skills include structured output templates: `policy-evaluation`, `public-finance`, `municipal-code-analysis`
 
-### Workflow Skills (16)
+### Workflow Skills (14)
 
 | Skill | Purpose |
 |-------|---------|
@@ -68,9 +69,7 @@ It provides automated workflows for ordinance analysis, meeting preparation, pol
 | `budget-review` | Fiscal impact and budget analysis |
 | `intergovernmental-scan` | State/federal policy monitoring |
 | `vendor-evaluate` | Analyze vendor contracts and assess alternatives |
-| `sync-to-policyaide` | Sync profile, municipality context, and standing docs to PolicyAide |
 | `meeting-close-out` | Capture meeting outcomes, votes, follow-ups, and briefing-book updates |
-| `skill-qa` | Review skills for provenance, analysis boundaries, freshness, and connector safety |
 | `agenda-watcher` | Monitor agenda postings, packets, addenda, and agenda changes |
 | `statehouse-monitor` | Track legislative, agency, mandate, preemption, and funding developments |
 | `vendor-renewal-watcher` | Watch vendor renewal windows, auto-renewals, escalation, and data-export deadlines |

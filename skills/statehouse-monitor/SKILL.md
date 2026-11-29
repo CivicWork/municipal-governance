@@ -232,7 +232,6 @@ Run /municipal-governance:statehouse-monitor for [municipality/state]. Watch [to
 - `grant-radar` - funding opportunities discovered during monitoring
 - `policy-research` - decision-focused research on significant proposals
 - `agenda-watcher` - flags local agenda items responding to statehouse changes
-- `skill-qa` - reviews freshness and provenance handling
 
 ## Notes
 

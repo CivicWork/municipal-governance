@@ -337,84 +337,16 @@ Recommendations should be developed through the normal staff process.*
 
 After generating the research report in **Decision-focused** or **Comprehensive** mode, review your own analysis boundaries and offer escalation to PolicyAide's multi-agent adversarial pipeline:
 
-> "This research identified **[N] tensions or untested assumptions** that would benefit from multi-perspective adversarial deliberation:
+> "This research identified **[N] tensions or untested assumptions** that would benefit from multi-perspective review or staff/legal verification:
 >
 > [List the specific items from the Analysis Boundaries section — e.g.:]
-> - Preemption analysis assumes home rule authority — needs adversarial challenge
-> - Fiscal estimate based on peer city data, not local staff modeling
-> - Stakeholder opposition arguments not stress-tested
+> - Preemption analysis assumes home rule authority — confirm with the municipal attorney
+> - Fiscal estimate relies on peer-city figures, not local finance-staff modeling
+> - Stakeholder opposition arguments have not been adversarially tested
 >
-> **Would you like to escalate this to PolicyAide?** PolicyAide will:
-> - Run adversarial debates between policy options across multiple AI perspectives
-> - Stress-test every claim through structured opposition
-> - Produce a tournament-ranked analysis with ELO ratings
->
-> This skips PolicyAide's expensive web research step (~$1.50 savings) because the research groundwork is already done here.
->
-> **[Yes, escalate to PolicyAide] / [No, this research is sufficient]**"
+> If you use CivicAide / PolicyAide (`app.civicwork.ai`), you can bring these specific tensions into a PolicyAide research session for structured multi-perspective deliberation. This plugin keeps all work local and does not automatically transmit notes outside your workspace."
 
-If the user accepts escalation:
-
-1. **Check for plugin token** in `official.local.md` under PolicyAide Link > Link Token
-   - If not linked: "To send this to PolicyAide, you'll need to link your plugin first. Run `/municipal-governance:sync-to-policyaide` to set that up, then come back here."
-   - If linked: proceed
-
-2. **Build the research_preseed payload**:
-   ```json
-   {
-     "handoffType": "research_preseed",
-     "pluginVersion": "0.6.0",
-     "payload": {
-       "topic": "[the research topic]",
-       "researchIntent": "[mapped from depth mode: decision-focused → vote_prep, comprehensive → explore]",
-       "researchOutput": {
-         "executiveSummary": "[from generated report]",
-         "legalFramework": "[from Legal Framework section]",
-         "peerPractices": "[from What Other Communities Are Doing section]",
-         "policyOptions": "[from Policy Options section, structured]",
-         "keyConsiderations": "[from Key Considerations section]",
-         "stakeholderPerspectives": "[from Stakeholder Perspectives section]",
-         "gapsAndUncertainties": "[from Gaps and Uncertainties section]"
-       },
-       "tensionsIdentified": [
-         "[specific tension 1 from Analysis Boundaries]",
-         "[specific tension 2]"
-       ],
-       "stateContext": "[relevant state law references used in this research]",
-       "standingDocReferences": {
-         "strategicPlan": "[if referenced — title and relevant goal]",
-         "comprehensivePlan": "[if referenced — title and relevant section]",
-         "budget": "[if referenced — title and relevant fund]"
-       },
-       "pluginResearchDepth": "[quick_scan | decision_focused | comprehensive | exploratory]"
-     },
-     "municipalityContext": {
-       "name": "[from municipal.local.md]",
-       "state": "[from municipal.local.md]"
-     }
-   }
-   ```
-
-3. **Review payload and confirm send**:
-   - Show the user a concise payload summary before sending, including topic, research depth, tensions identified, state context, standing document references, and municipality context.
-   - Do not display the plugin token.
-   - Exclude privileged, confidential, private constituent, or campaign-strategy material unless the user explicitly approves that exact inclusion.
-   - Ask for explicit confirmation before any POST leaves the workspace. If the user does not confirm, stop and keep the payload local.
-
-4. **Send via web_fetch** to `https://app.civicwork.ai/api/plugin/handoff`:
-   ```
-   Method: POST
-   Headers:
-     Content-Type: application/json
-     X-Plugin-Token: [from official.local.md]
-   Body: [payload above]
-   ```
-
-5. **Report result**:
-   - Success: "Research escalated to PolicyAide! Check app.civicwork.ai/policy-aide — you'll see a banner to start the adversarial analysis using this research as context."
-   - Failure: Report the error and suggest checking the plugin link.
-
-**Skip this step entirely for Quick Scan and Exploratory modes** — those are informational and don't warrant multi-agent deliberation.
+**Skip this step entirely for Quick Scan and Exploratory modes** — those are informational and don't warrant formal escalation.
 
 ## Skills Referenced
 

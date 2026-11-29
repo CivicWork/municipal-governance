@@ -252,7 +252,6 @@ Run /municipal-governance:vendor-renewal-watcher for [municipality]. Watch contr
 - `agenda-watcher` - catches upcoming renewal agenda items
 - `budget-review` - analyzes renewal fiscal impact
 - `grant-radar` - tracks funding that may affect vendor replacement or implementation
-- `skill-qa` - checks procurement, provenance, and external-action gates
 
 ## Notes
 

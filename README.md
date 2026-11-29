@@ -15,8 +15,17 @@ This plugin automates common workflows for municipal elected officials and staff
 - **Intergovernmental Scanning**: Monitor state/federal policy impacts on local government
 - **Vendor Evaluation**: Analyze vendor contracts, decompose deliverables, assess lock-in, and produce build feasibility specs
 - **Meeting Close-Out**: Capture votes, follow-ups, and surprises after meetings for persistent institutional memory
-- **PolicyAide Sync**: Send local profile/context summaries to PolicyAide for deeper multi-agent research
 - **Watcher Workflows**: Monitor agendas, statehouse activity, vendor renewals, grants, and council follow-ups
+
+## Starter Questions
+
+Once installed (and optionally configured via `municipal.local.md`), try asking:
+
+- *"Synthesize this agenda packet and flag the items with the biggest fiscal or policy impact, citing packet pages."*
+- *"Review this proposed ordinance for fiscal impacts, municipal code questions, and prior history."*
+- *"Break down this vendor contract — what are we paying for, what lock-in risks exist, and what should I ask staff before renewal?"*
+- *"Draft a plain-language response to a resident asking about this council item (and flag anything that needs staff confirmation)."*
+- *"What questions should I confirm with our clerk or city attorney before a public hearing or closed-session motion?"*
 
 ## Quick Start
 
@@ -97,8 +106,6 @@ Watcher memory is meant to be factual, source-tagged, and public-record-adjacent
 | `/municipal-governance:intergovernmental-scan` | Scan state/federal policy impacts |
 | `/municipal-governance:vendor-evaluate` | Evaluate vendor contracts, assess lock-in, and spec open-source alternatives |
 | `/municipal-governance:meeting-close-out` | Record meeting outcomes, follow-ups, and briefing-book updates |
-| `/municipal-governance:sync-to-policyaide` | Sync municipality, official profile, and standing document summaries to PolicyAide |
-| `/municipal-governance:skill-qa` | Review plugin skills for provenance, trust gates, stale references, and connector assumptions |
 | `/municipal-governance:agenda-watcher` | Monitor upcoming agendas, packets, addenda, and agenda changes |
 | `/municipal-governance:statehouse-monitor` | Track state/federal bills, mandates, preemption risks, and agency updates |
 | `/municipal-governance:vendor-renewal-watcher` | Watch contract renewals, auto-renewal windows, escalation, and data-export deadlines |
@@ -136,7 +143,7 @@ The plugin includes 11 domain expertise modules. You don't invoke these directly
 | `public-finance` | Budgets, fund accounting, debt, pension/OPEB, CIP planning | "What's the pension impact of this staffing proposal?" |
 | `intergovernmental-relations` | Home rule, preemption decision tree, IGA evaluation, grant scoring | "Should we pursue this grant opportunity?" |
 | `policy-evaluation` | Bardach framework, logic models, decision matrices, stakeholder analysis | "Evaluate these three approaches to short-term rentals" |
-| `open-meetings-foia` | OMA, FOIA exemption decision tree, closed session framework, response templates | "Can we discuss this in executive session?" |
+| `open-meetings-foia` | Procedural orientation on OMA and FOIA frameworks + questions for your clerk or city attorney (not a legal compliance checker) | "What should I confirm with our clerk before going into closed session?" |
 | `council-communication` | Staff reports, ordinances vs resolutions, legal drafting, constituent triage | "Should this be an ordinance or a resolution?" |
 | `ethics-conflicts` | Conflicts of interest, recusal procedures, gift rules, financial disclosure | "Do I need to recuse myself from this vote?" |
 | `vendor-assessment` | Vendor lock-in, build-vs-buy, technical decomposition, procurement analysis | "Should we renew this contract or build our own?" |

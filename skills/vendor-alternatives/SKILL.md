@@ -48,7 +48,6 @@ The domain is too specialized, too compliance-heavy, or too deeply integrated fo
 **Tier: 1 — Deploy and Configure**
 
 **Current vendor landscape**: CivicPlus, Granicus (govAccess), Civic CMS, ProudCity
-**Typical municipal spend**: $5,000-$30,000/year
 
 **Open-source alternatives**:
 - **WordPress** — Powers ~43% of all websites globally. Extremely mature ecosystem. Multiple government-specific themes available. Largest plugin ecosystem of any CMS.
@@ -80,7 +79,6 @@ The domain is too specialized, too compliance-heavy, or too deeply integrated fo
 **Tier: 1 — Deploy and Configure**
 
 **Current vendor landscape**: Laserfiche, DocuWare, OpenText, Hyland OnBase
-**Typical municipal spend**: $10,000-$50,000/year
 
 **Open-source alternatives**:
 - **Paperless-ngx** — Modern, actively maintained document management. Excellent OCR, tagging, search. Large community. Self-hosted.
@@ -110,7 +108,6 @@ The domain is too specialized, too compliance-heavy, or too deeply integrated fo
 **Tier: 2 — Municipal Wrapper Needed**
 
 **Current vendor landscape**: Esri (ArcGIS), Mapbox (via integrators)
-**Typical municipal spend**: $15,000-$75,000/year (Esri licensing is notoriously complex)
 
 **Open-source alternatives**:
 - **PostGIS** — PostgreSQL extension for spatial data. Industry standard for open-source GIS data management.
@@ -142,7 +139,6 @@ The domain is too specialized, too compliance-heavy, or too deeply integrated fo
 **Tier: 2 — Municipal Wrapper Needed**
 
 **Current vendor landscape**: CivicPlus (RequestTracker), SeeClickFix, PublicStuff, QAlert
-**Typical municipal spend**: $8,000-$40,000/year
 
 **Open-source alternatives**:
 - **Zammad** — Modern helpdesk/ticketing with email, phone, chat integration. Could be adapted for constituent services.
@@ -172,7 +168,6 @@ The domain is too specialized, too compliance-heavy, or too deeply integrated fo
 **Tier: 3 — Build from Scratch**
 
 **Current vendor landscape**: Legistar (Granicus), PrimeGov, Municode Meetings, BoardDocs
-**Typical municipal spend**: $10,000-$40,000/year
 
 **Open-source alternatives**: Essentially none that are production-ready.
 - **Open Civic Data** — A data specification for legislative data, not deployable software.
@@ -198,7 +193,6 @@ The domain is too specialized, too compliance-heavy, or too deeply integrated fo
 **Tier: 3 — Build from Scratch**
 
 **Current vendor landscape**: Tyler Technologies (EnerGov), Accela, CityView, ViewPoint
-**Typical municipal spend**: $20,000-$100,000+/year
 
 **Open-source alternatives**: None production-ready for municipal permitting.
 
@@ -220,7 +214,6 @@ The domain is too specialized, too compliance-heavy, or too deeply integrated fo
 **Tier: 1 — Deploy and Configure**
 
 **Current vendor landscape**: Granicus (streaming + archive), Swagit, Cablecast
-**Typical municipal spend**: $5,000-$25,000/year
 
 **Open-source alternatives**:
 - **OBS Studio** — Free, professional-grade recording and streaming software.
@@ -241,7 +234,7 @@ The domain is too specialized, too compliance-heavy, or too deeply integrated fo
 - Closed captioning (YouTube auto-captions are adequate; professional captioning is better for ADA)
 - Link from municipal website to YouTube archive
 
-**Deployment complexity**: Low. A camera, a computer running OBS, and a YouTube account. The agenda-indexed video feature is the main thing you lose — for most ~15K municipalities, that's an acceptable tradeoff.
+**Deployment complexity**: Low. A camera, a computer running OBS, and a YouTube account. The agenda-indexed video feature is the main thing you lose — weigh that against your current contract cost and staff capacity.
 
 ---
 
@@ -249,7 +242,6 @@ The domain is too specialized, too compliance-heavy, or too deeply integrated fo
 **Tier: 4 — Keep the Vendor**
 
 **Current vendor landscape**: Tyler Technologies (Munis, Incode), BS&A Software, Caselle, Springbrook (Accela)
-**Typical municipal spend**: $30,000-$150,000+/year
 
 **Why this is Tier 4**:
 - GASB fund accounting is a specialized domain with strict compliance requirements
@@ -277,7 +269,6 @@ This is administered by the pension fund (IMRF, police/fire pension boards), not
 **Tier: 2 — Municipal Wrapper Needed**
 
 **Current vendor landscape**: Municode (CivicPlus), American Legal Publishing, General Code (ICC)
-**Typical municipal spend**: $5,000-$20,000/year (plus per-ordinance codification fees)
 
 **Open-source alternatives**:
 - **CivicWork Municipal Pipeline** — Crawler, search, and export tools for municipal code data. Currently handles Municode-hosted codes. Open source.
@@ -323,7 +314,7 @@ Users may ask about alternatives for a software category without a specific vend
 ### Key Principles
 
 - **Honesty over advocacy**: Not everything should be replaced. Credibility depends on telling users when the vendor is the right answer.
-- **Capacity-calibrated**: Recommendations must account for the target audience — one IT generalist at a ~15,000 population municipality. A replacement that requires a DevOps team is not a replacement.
+- **Capacity-calibrated**: Recommendations must match the municipality's actual IT staffing from `municipal.local.md`. A replacement that requires a DevOps team is not realistic for a city with one IT generalist.
 - **Plain language**: The user is a city manager or council member, not a developer. "Set up a PostgreSQL database with PostGIS extensions" means nothing. "Install mapping software on a server" is better.
 - **Start small**: Always recommend a pilot before full migration. One department, one workflow, one use case — prove it works before committing.
 - **Vendor respect**: Vendors provide real value. The goal is not to demonize vendors but to make the costs, tradeoffs, and alternatives legible so municipalities can make informed decisions.

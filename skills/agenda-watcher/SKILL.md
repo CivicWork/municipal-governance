@@ -240,7 +240,6 @@ Run /municipal-governance:agenda-watcher for [municipality]. Watch [bodies] for 
 - `meeting-prep` - use when a watched agenda becomes decision-relevant
 - `meeting-close-out` - feeds future watcher memory after the meeting
 - `council-follow-up-tracker` - tracks assignments that emerge from agenda items
-- `skill-qa` - checks watcher safety, provenance, and connector assumptions
 
 ## Notes
 

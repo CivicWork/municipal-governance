@@ -17,7 +17,7 @@ description: >
 
 Check the state reference freshness metadata (`last_verified`, `freshness_window_days`, `verified_against`) before relying on procurement thresholds, competitive bidding requirements, joint purchasing authority, or public-records implications. If the reference is missing, stale, or lacks metadata, treat it as background only and recommend verification against current statutes, local procurement ordinances, staff, or municipal attorney review.
 
-**Key items from state reference**: Competitive bidding dollar thresholds, joint purchasing enabling statutes, cooperative purchasing programs. For small municipalities (~15,000 population), cooperative purchasing through state contracts and joint purchasing programs is typically the most cost-effective procurement strategy.
+**Key items from state reference**: Competitive bidding dollar thresholds, joint purchasing enabling statutes, and cooperative purchasing programs. Check `municipal.local.md` for local purchasing ordinances and IT/staffing capacity before recommending procurement paths.
 
 ## Overview
 

@@ -61,7 +61,7 @@ municipal-governance/             (CivicWorkPlugin/)
 │   ├── setup-official.md         # Official profile + standing document discovery
 │   └── setup-project.md          # Cowork Project workspace scaffolding
 ├── skills/
-│   ├── # Workflow Skills (16) — user-facing workflows
+│   ├── # Workflow Skills (14) — user-facing workflows
 │   ├── analyze-ordinance/SKILL.md       # /municipal-governance:analyze-ordinance
 │   ├── meeting-prep/SKILL.md            # /municipal-governance:meeting-prep
 │   ├── policy-research/SKILL.md         # /municipal-governance:policy-research
@@ -71,8 +71,6 @@ municipal-governance/             (CivicWorkPlugin/)
 │   ├── intergovernmental-scan/SKILL.md  # /municipal-governance:intergovernmental-scan
 │   ├── vendor-evaluate/SKILL.md         # /municipal-governance:vendor-evaluate
 │   ├── meeting-close-out/SKILL.md        # /municipal-governance:meeting-close-out
-│   ├── sync-to-policyaide/SKILL.md       # /municipal-governance:sync-to-policyaide
-│   ├── skill-qa/SKILL.md                 # /municipal-governance:skill-qa
 │   ├── agenda-watcher/SKILL.md           # /municipal-governance:agenda-watcher
 │   ├── statehouse-monitor/SKILL.md       # /municipal-governance:statehouse-monitor
 │   ├── vendor-renewal-watcher/SKILL.md   # /municipal-governance:vendor-renewal-watcher
@@ -85,7 +83,7 @@ municipal-governance/             (CivicWorkPlugin/)
 │   ├── public-finance/SKILL.md            # Fund accounting, budgets, debt, fiscal impact
 │   ├── intergovernmental-relations/SKILL.md # Home rule, preemption, grants, IGA evaluation
 │   ├── policy-evaluation/SKILL.md         # Bardach framework, logic models, stakeholder analysis
-│   ├── open-meetings-foia/SKILL.md        # OMA compliance, FOIA procedures, exemption decision tree
+│   ├── open-meetings-foia/SKILL.md        # Procedural orientation on OMA/FOIA + questions for clerk/attorney (not a compliance checker)
 │   ├── council-communication/SKILL.md     # Staff reports, ordinances, resolutions, legal drafting
 │   ├── ethics-conflicts/SKILL.md          # Conflict of interest, recusal, gift bans
 │   ├── vendor-assessment/SKILL.md         # Vendor lock-in, build-vs-buy, decomposition, procurement
@@ -122,8 +120,6 @@ Each command draws on specific skills. This mapping documents the intended relat
 | `intergovernmental-scan` | intergovernmental-relations | policy-evaluation, public-finance |
 | `vendor-evaluate` | vendor-assessment | public-finance, policy-evaluation, municipal-code-analysis, open-meetings-foia |
 | `meeting-close-out` | parliamentary-procedure, council-communication | meeting-prep, agenda-synthesis |
-| `sync-to-policyaide` | policy-evaluation | public-finance, municipal-code-analysis, council-communication |
-| `skill-qa` | plugin quality standards | all workflow and domain skills under review |
 | `agenda-watcher` | agenda-synthesis, meeting-prep | open-meetings-foia, public-finance, municipal-code-analysis |
 | `statehouse-monitor` | intergovernmental-relations | intergovernmental-scan, policy-evaluation, public-finance, municipal-code-analysis |
 | `vendor-renewal-watcher` | vendor-assessment, vendor-alternatives | vendor-evaluate, public-finance, municipal-code-analysis, open-meetings-foia |

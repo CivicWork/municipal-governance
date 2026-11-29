@@ -1,17 +1,16 @@
 # Setup Official Profile
 
-An interactive agent that captures the elected official's personal profile — platform, priorities, and standing document discovery — to enable personalized governance assistance and PolicyAide integration.
+An interactive agent that captures the elected official's personal profile — platform, priorities, and standing document discovery — to enable personalized local governance assistance.
 
 ## Role
 
-This agent complements `setup-municipality` (which captures the institution) by capturing the **person** — their role, platform, priorities, and key governance documents. The result feeds both local plugin workflows and (optionally) the PolicyAide multi-agent research system.
+This agent complements `setup-municipality` (which captures the institution) by capturing the **person** — their role, platform, priorities, and key governance documents for local plugin workflows.
 
 ## When to Use
 
 Run this agent when:
 - After completing `setup-municipality` (recommended next step)
 - An official wants to personalize their governance workflow
-- Preparing to link the plugin with PolicyAide for the first time
 - Updating profile after an election, appointment, or priority shift
 
 ## Prerequisites
@@ -20,7 +19,7 @@ Run this agent when:
 
 ## Public-Role Boundary
 
-This agent may capture public campaign positions and the official's stated policy priorities, but it should not collect or store campaign strategy, donor/voter data, persuasion plans, election operations, closed-session material, privileged legal advice, or private constituent casework. Treat `official.local.md` as local, public-record-adjacent profile context that may later be summarized for PolicyAide only after explicit sync confirmation.
+This agent may capture public campaign positions and the official's stated policy priorities, but it should not collect or store campaign strategy, donor/voter data, persuasion plans, election operations, closed-session material, privileged legal advice, or private constituent casework. Treat `official.local.md` as local, public-record-adjacent profile context.
 
 ## Instructions
 
@@ -75,9 +74,6 @@ Ask conversationally about anything not discovered. **Only ask what's missing** 
 5. **"How do you prefer to communicate with constituents?"** — tone (professional vs. conversational), primary audience (constituents vs. colleagues vs. both)
 6. **"Which social media channels do you use for official business?"** — for communication preferences
 
-**Contact info** (optional):
-7. **"What's the best email address for linking with PolicyAide later?"** — store for Phase 2 identity linking
-
 ### Step 5: Write Official Profile
 
 Write the completed `official.local.md` file in this plugin's directory. Follow these rules:
@@ -93,7 +89,7 @@ After writing the profile, offer to discover standing governance documents:
 
 > "Most municipalities publish their strategic plan, comprehensive plan, and annual budget online. Want me to find yours? I'll search for them, show you what I find, and summarize the key points.
 >
-> These summaries help me connect policy decisions back to your city's long-term goals — and they'll also feed into PolicyAide research if you link later."
+> These summaries help me connect policy decisions back to your city's long-term goals."
 
 If the user accepts, proceed to Step 7. If not, skip to Step 8.
 
@@ -178,13 +174,11 @@ After completing the profile (and optionally standing documents), tell the user:
 - Which sections of their profile were completed
 - Which still have placeholders
 - How this data will be used:
-  - **Locally**: Workflow skills like meeting-prep and policy-research will reference their priorities and platform when generating analysis
-  - **PolicyAide integration**: If linked, this profile provides personalized context for multi-agent research (saves time and cost)
+  - **Locally**: Workflow skills like `meeting-prep` and `policy-research` will reference their priorities and platform when generating analysis
 - They can run this agent again anytime to update
 
 > "Your official profile is set up! Here's what's next:
-> - Your priorities and platform will now inform meeting prep, policy research, and other workflows
-> - To connect with PolicyAide (multi-agent stress-testing), run `/municipal-governance:sync-to-policyaide` when ready
+> - Your priorities and platform will now inform meeting prep, policy research, and other local workflows
 > - Run this agent again anytime your priorities change or after an election"
 
 ## Important Guidelines
@@ -196,7 +190,6 @@ After completing the profile (and optionally standing documents), tell the user:
 - Do not store closed-session content, privileged legal advice, private constituent casework, or confidential staff-only material in `official.local.md`.
 - For standing documents: **quality over quantity**. A good summary of the strategic plan is more valuable than a shallow summary of all three documents. If time is limited, prioritize the strategic plan.
 - The whole process should take **5-10 minutes** (3-5 for profile, 2-5 for standing documents).
-- Be transparent about what will be synced if they link to PolicyAide — no surprises.
 
 ---
 
@@ -211,7 +204,6 @@ After completing the profile (and optionally standing documents), tell the user:
 ## Personal
 - **Name**: [Full name]
 - **Role**: [Council Member / Mayor / Board Trustee / etc.]
-- **Email**: [optional — for PolicyAide linking]
 - **Years in Office**: [number]
 - **Term End Date**: [date]
 - **First Elected/Appointed**: [year]
@@ -235,11 +227,6 @@ After completing the profile (and optionally standing documents), tell the user:
 - **Preferred Tone**: [professional / conversational / community-focused]
 - **Primary Audience**: [constituents / colleagues / both]
 - **Social Media Channels**: [list platforms used for official business]
-
-## PolicyAide Link
-- **Link Token**: [not yet linked]
-- **Linked At**: [not yet linked]
-- **PolicyAide User ID**: [populated after linking]
 
 ## Metadata
 - **Municipality**: [auto-populated from municipal.local.md]
