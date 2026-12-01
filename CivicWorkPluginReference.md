@@ -38,7 +38,7 @@ The legal plugin is the closest analog to municipal-governance. Key patterns we 
 | Pattern | Legal Plugin | Municipal Governance |
 |---------|-------------|---------------------|
 | Local config | `legal.local.md` (org playbook) | `municipal.local.md` (ignored city-specific context generated from `municipal.local.example.md`) |
-| Structured output | Traffic light triage (GREEN/YELLOW/RED) | Three-tier classification (🟢/🟡/🔴) |
+| Structured output | Traffic light triage (GREEN/YELLOW/RED) | Attention tiers named in words, each with its reason and source, plus a closing "What was not checked / not on file" list |
 | Graceful degradation | Works without connected tools | Works without MCP servers (uploaded docs fallback) |
 | Skill activation | Description field triggers automatic loading | Same — YAML frontmatter `description` field |
 | Cross-skill references | Skills reference related skills | Skills reference related skills by name |
@@ -52,7 +52,7 @@ The legal plugin is the closest analog to municipal-governance. Key patterns we 
 ```
 municipal-governance/             (CivicWorkPlugin/)
 ├── .claude-plugin/
-│   └── plugin.json               # v0.6.0, author: {"name": "CivicWork"}
+│   └── plugin.json               # v0.7.0, author: {"name": "CivicWork"}
 ├── .claude/
 │   └── settings.local.json       # Local Claude settings for enabled MCP servers
 ├── .mcp.example.json             # Connector template; .mcp.json is ignored local config
@@ -65,11 +65,11 @@ municipal-governance/             (CivicWorkPlugin/)
 │   ├── analyze-ordinance/SKILL.md       # /municipal-governance:analyze-ordinance
 │   ├── meeting-prep/SKILL.md            # /municipal-governance:meeting-prep
 │   ├── policy-research/SKILL.md         # /municipal-governance:policy-research
-│   ├── agenda-synthesis/SKILL.md        # /municipal-governance:agenda-synthesis
 │   ├── constituent-response/SKILL.md    # /municipal-governance:constituent-response
 │   ├── budget-review/SKILL.md           # /municipal-governance:budget-review
 │   ├── intergovernmental-scan/SKILL.md  # /municipal-governance:intergovernmental-scan
 │   ├── vendor-evaluate/SKILL.md         # /municipal-governance:vendor-evaluate
+│   ├── peer-comparison/SKILL.md         # /municipal-governance:peer-comparison
 │   ├── meeting-close-out/SKILL.md        # /municipal-governance:meeting-close-out
 │   ├── agenda-watcher/SKILL.md           # /municipal-governance:agenda-watcher
 │   ├── statehouse-monitor/SKILL.md       # /municipal-governance:statehouse-monitor
@@ -86,8 +86,8 @@ municipal-governance/             (CivicWorkPlugin/)
 │   ├── open-meetings-foia/SKILL.md        # Procedural orientation on OMA/FOIA + questions for clerk/attorney (not a compliance checker)
 │   ├── council-communication/SKILL.md     # Staff reports, ordinances, resolutions, legal drafting
 │   ├── ethics-conflicts/SKILL.md          # Conflict of interest, recusal, gift bans
-│   ├── vendor-assessment/SKILL.md         # Vendor lock-in, build-vs-buy, decomposition, procurement
-│   └── vendor-alternatives/SKILL.md       # Municipal software alternatives and replacement tiers
+│   ├── vendor-procurement/SKILL.md        # Vendor lock-in, build-vs-buy, decomposition, contract terms, software alternatives and replacement tiers
+│   └── civicaide-mcp/SKILL.md             # Optional: using the CivicAide connection (defers to the server's own instructions)
 ├── templates/
 │   └── watchers/
 │       ├── agenda-watcher.md
@@ -114,15 +114,15 @@ Each command draws on specific skills. This mapping documents the intended relat
 | `analyze-ordinance` | municipal-code-analysis | policy-evaluation, public-finance, ethics-conflicts |
 | `meeting-prep` | parliamentary-procedure | open-meetings-foia, public-finance, municipal-code-analysis, ethics-conflicts |
 | `policy-research` | policy-evaluation | intergovernmental-relations, public-finance |
-| `agenda-synthesis` | (general synthesis) | parliamentary-procedure, public-finance |
 | `constituent-response` | council-communication | open-meetings-foia |
 | `budget-review` | public-finance | policy-evaluation, municipal-code-analysis |
 | `intergovernmental-scan` | intergovernmental-relations | policy-evaluation, public-finance |
-| `vendor-evaluate` | vendor-assessment | public-finance, policy-evaluation, municipal-code-analysis, open-meetings-foia |
-| `meeting-close-out` | parliamentary-procedure, council-communication | meeting-prep, agenda-synthesis |
-| `agenda-watcher` | agenda-synthesis, meeting-prep | open-meetings-foia, public-finance, municipal-code-analysis |
+| `vendor-evaluate` | vendor-procurement | public-finance, policy-evaluation, municipal-code-analysis, open-meetings-foia |
+| `peer-comparison` | vendor-procurement, public-finance | policy-evaluation, civicaide-mcp (optional) |
+| `meeting-close-out` | parliamentary-procedure, council-communication | meeting-prep |
+| `agenda-watcher` | meeting-prep | open-meetings-foia, public-finance, municipal-code-analysis |
 | `statehouse-monitor` | intergovernmental-relations | intergovernmental-scan, policy-evaluation, public-finance, municipal-code-analysis |
-| `vendor-renewal-watcher` | vendor-assessment, vendor-alternatives | vendor-evaluate, public-finance, municipal-code-analysis, open-meetings-foia |
+| `vendor-renewal-watcher` | vendor-procurement | vendor-evaluate, public-finance, municipal-code-analysis, open-meetings-foia |
 | `grant-radar` | intergovernmental-relations | public-finance, policy-evaluation, council-communication, intergovernmental-scan |
 | `council-follow-up-tracker` | meeting-close-out, parliamentary-procedure | council-communication, open-meetings-foia, policy-evaluation |
 
@@ -132,7 +132,7 @@ Each command draws on specific skills. This mapping documents the intended relat
 
 ### Current State
 
-Two optional connectors are shown in `.mcp.example.json`. To enable them for a local deployment, copy `.mcp.example.json` to ignored `.mcp.json`, then update local paths and any authentication-dependent connectors:
+Three optional connectors are shown in `.mcp.example.json`. To enable them for a local deployment, copy `.mcp.example.json` to ignored `.mcp.json`, then update local paths and any authentication-dependent connectors:
 
 ```json
 {
@@ -144,6 +144,10 @@ Two optional connectors are shown in `.mcp.example.json`. To enable them for a l
     "document-management": {
       "type": "http",
       "url": "https://mcp.box.com"
+    },
+    "civicaide": {
+      "type": "http",
+      "url": "https://app.civicwork.ai/api/mcp"
     }
   }
 }
@@ -197,9 +201,9 @@ Stale entries are **not** cleaned automatically. All three must be manually upda
 
 All commands produce structured Markdown with these consistent elements:
 - Executive summary at top
-- Three-tier attention indicators: 🔴 (needs close review) / 🟡 (standard review) / 🟢 (consent/routine)
+- Attention tiers named in words (needs close review / standard review / routine), each with its reason and source; no colored-dot emoji
 - Tables for structured comparisons
-- Confidence/provenance indicators and explicit assumptions
+- Source tags on decision-relevant claims (every dollar figure cites its page) and a closing "What was not checked / not on file" list; no self-graded confidence
 - Legal disclaimers where appropriate
 - "Next Steps" or "Recommended Actions" section
 
@@ -209,8 +213,8 @@ Each SKILL.md follows this pattern:
 1. YAML frontmatter with `description` field (triggers automatic activation)
 2. Overview and purpose
 3. Conceptual framework / methodology
-4. Analysis techniques with step-by-step procedures
-5. Source, confidence, and provenance rules for decision-relevant claims
+4. Analysis techniques (exact ordered steps only where the operation is fragile)
+5. Source rules for decision-relevant claims
 6. Decision frameworks, templates, and practitioner tools (decision trees, scoring rubrics, scripted language, checklists)
 7. Output template (for skills producing formal analyses: policy-evaluation, public-finance, municipal-code-analysis)
 8. Quality standards and common pitfalls
@@ -225,7 +229,7 @@ Each command .md follows this pattern:
 1. Title and description
 2. Trigger (the slash command)
 3. Inputs (required and optional)
-4. Workflow steps (numbered, starting with a scoping step when the work is analytical)
+4. Workflow steps (numbered; start from the request, asking a question only when genuinely ambiguous)
 5. Output format (structured Markdown template)
 6. Variations (alternative modes like quick scan vs. deep dive)
 7. Notes (edge cases, fallbacks, disclaimers)
@@ -296,18 +300,21 @@ Each skill provides domain expertise. Beyond the base frameworks, skills include
 | `open-meetings-foia` | FOIA exemption 4-step decision tree + exemption comparison table, closed session exception framework with motion language, 5 FOIA response templates |
 | `council-communication` | Ordinance vs resolution decision framework, shall/may/must drafting guide + common errors table, 3-tier constituent triage protocol |
 | `ethics-conflicts` | Conflict evaluation framework, recusal procedure, gift restriction analysis, ethics-targeted search patterns |
-| `vendor-assessment` | Technical decomposition framework (4 categories), lock-in evaluation (5 dimensions), build-vs-buy decision framework, AI-specific assessment criteria, contract term red flags table, pre-built decomposition patterns (chatbot, FOIA, agenda management) |
-| `vendor-alternatives` | Municipal software alternatives knowledge base, replacement tiers, open-source landscape, migration considerations |
+| `vendor-procurement` | Technical decomposition framework (4 categories), lock-in evaluation (5 dimensions), build-vs-buy decision framework, AI-specific assessment criteria, contract term red flags table, pre-built decomposition patterns (chatbot, FOIA, agenda management), municipal software alternatives by category with replacement tiers |
+| `civicaide-mcp` | Optional. Habits for the CivicAide connection: start with `about_this_connection`, check per-city coverage, read briefs by index, group searches by document, repeat the proposed/not-adopted budget label. The server's own instructions are the source of truth; no tool list is duplicated here |
 
 ### Trust and Quality Standards
 
-Decision-relevant outputs should make confidence and provenance visible:
+Decision-relevant outputs make their sources visible and say what was not looked at (the full convention is "Receipts" in `CLAUDE.md`):
 
-- **Confidence** answers: "How sure are we?"
-- **Provenance** answers: "Where did this come from?"
-- Key fiscal, legal, code-conflict, procedural, and implementation claims should include both when practical.
+- Key fiscal, legal, code-conflict, procedural, and implementation claims carry a source tag naming the document and page. Every dollar figure has one.
+- A statute or code section is cited only when printed in the supplied materials or the state reference.
+- No self-graded High/Medium/Low confidence.
+- Every workflow output ends with "What was not checked / not on file".
 
-Example: `Fiscal impact: $2.3M one-time (High; provenance: staff report p.3).`
+Example: `Fiscal impact: "$2.3M one-time" [staff report p.3].`
+
+The rubric evals in `docs/evals/` check these three things on real packet excerpts.
 
 State references should include freshness metadata (`last_verified`, `freshness_window_days`, `verified_against`). If a state reference is stale or missing, skills should treat state-law guidance as background only and recommend verification against current statutes or qualified legal counsel.
 

@@ -26,8 +26,8 @@ Track grant opportunities, NOFOs, deadlines, eligibility questions, match requir
 
 ## Current Watchlist / Open Items
 
-| Opportunity | Source URL | Deadline | Award / Match | Fit Score | Status | Confidence/Provenance |
-|-------------|------------|----------|---------------|-----------|--------|-----------------------|
+| Opportunity | Source URL | Deadline | Award / Match | Fit Score | Status | Source |
+|-------------|------------|----------|---------------|-----------|--------|--------|
 |  |  |  |  |  | open |  |
 
 ## Eligibility / Compliance Questions

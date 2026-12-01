@@ -128,7 +128,7 @@ A logic model is a visual framework that maps how a program or policy is expecte
 - **New program design**: Forces planners to articulate assumptions about how change will happen
 
 ### Relationship to Bardach's Eightfold Path
-Bardach's framework helps choose WHICH policy or program to pursue by comparing alternatives against criteria. Logic models help plan and evaluate HOW a chosen policy is implemented.
+Bardach's framework helps choose *which* policy or program to pursue by comparing alternatives against criteria. Logic models help plan and evaluate *how* a chosen policy is implemented.
 
 Use them together:
 1. **Bardach** (steps 1-7): Define the problem, generate alternatives, evaluate, and select a policy direction
@@ -322,10 +322,9 @@ When producing a policy analysis, use this structure:
 ## Executive Summary
 [2-3 paragraph summary]
 
-## Source and Confidence Notes
+## Sources
 - Municipal documents reviewed: [list or "none available"]
-- External sources reviewed: [municipal league / peer city / academic / web]
-- Claims requiring verification: [short list of Medium/Low confidence legal, fiscal, implementation, or stakeholder claims]
+- External sources reviewed: [municipal league / peer city / academic / web, with page address and retrieval date]
 
 ## Problem Statement
 [Clear articulation of the issue]
@@ -340,8 +339,8 @@ When producing a policy analysis, use this structure:
 **Implementation**: [What it would take]
 **Pros**: [List]
 **Cons**: [List]
-**Fiscal Impact**: [Estimate] *(Confidence: [High/Medium/Low]; provenance: [source])*
-**Examples**: [Peer communities using this approach] *(Confidence: [High/Medium/Low]; provenance: [source])*
+**Fiscal Impact**: [Figure] [source tag: document and page, or "not in the materials" if it is an estimate]
+**Examples**: [Peer communities using this approach] [source tag: web page and retrieval date, or "not in the materials"]
 
 ### Option 2: [Name]
 [Same structure]
@@ -370,13 +369,18 @@ When producing a policy analysis, use this structure:
 ## Recommended Next Steps
 [Suggested path forward]
 
-## Sources
-[Citations]
+## What was not checked / not on file
+- [Materials expected and not supplied]
+- [Sources unavailable: prior analyses, code, state reference, web research]
+- [Legal, fiscal, implementation, or stakeholder claims above that rest on inference, not a printed source]
+- [Questions only staff, the clerk or the attorney can answer]
 ```
 
 ## Quality Standards
 
-- All decision-relevant claims should include source, confidence, and provenance where practical
+- Tag decision-relevant claims (dollar figures, dates, legal requirements, peer-city facts) with the source where they can be read; mark a claim "not in the materials" when it has none, and do not append a High/Medium/Low self-grade
+- Cite a statute or code section only when it is printed in the supplied or retrieved materials or in the state reference, and tag which (for the state reference, include its `last_verified` date). When neither has it, write "confirm the governing statute with the clerk or attorney" in place of a citation; a citation from memory looks exactly like a verified one.
+- End with "What was not checked / not on file", specific to this analysis
 - Options should be genuinely viable (not strawmen)
 - Trade-offs should be presented fairly
 - Analysis should be objective, not advocacy

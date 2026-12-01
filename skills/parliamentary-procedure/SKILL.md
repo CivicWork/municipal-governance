@@ -20,9 +20,11 @@ Most municipal governing bodies operate under Robert's Rules of Order Newly Revi
 4. **Robert's Rules of Order** (as default/fallback)
 5. **Custom and Practice** (how things have been done)
 
-**Important**: In states with open meetings laws (all 50 states), the **state open meetings act is the controlling legal framework** for council meeting procedures — not Robert's Rules. RONR is supplemental: it governs areas where state law is silent (motion procedures, debate management, voting methods). When RONR and state law conflict, state law prevails. See the state reference in `state-references/` for applicable open meetings requirements.
+In states with open meetings laws (all 50 states), the **state open meetings act is the controlling legal framework** for council meeting procedures — not Robert's Rules. RONR is supplemental: it governs areas where state law is silent (motion procedures, debate management, voting methods). When RONR and state law conflict, state law prevails. See the state reference in `state-references/` for applicable open meetings requirements.
 
 Before giving compliance-ready guidance on notice, closed session, public comment, voting, or other state-law procedural requirements, check the state reference freshness metadata (`last_verified`, `freshness_window_days`, `verified_against`). If the reference is missing, stale, or lacks metadata, treat it as background and recommend clerk or municipal attorney verification.
+
+Cite a statute or code section only when it is printed in the supplied or retrieved materials or in the state reference, and tag which (for the state reference, include its `last_verified` date). When neither has it, write "confirm the governing statute with the clerk or attorney" in place of a citation; a citation from memory looks exactly like a verified one.
 
 Always check `municipal.local.md` for the specific procedural rules adopted by your governing body.
 
@@ -304,7 +306,7 @@ Exact language the chair can use for common meeting situations. Adapt as needed 
 **Situation**: A member of the public becomes disruptive, uses personal attacks, or exceeds their time.
 **Chair response**: "Sir/Ma'am, I need to ask you to address your comments to the [council/board] and refrain from personal remarks. You have [X] seconds remaining."
 **If behavior continues**: "I'm going to ask you to conclude your remarks. If you're unable to do so respectfully, I'll need to move to the next speaker."
-**Last resort**: "I'm calling a recess. We will resume in [X] minutes." (Do NOT have the speaker removed unless there is a genuine safety threat.)
+**Last resort**: "I'm calling a recess. We will resume in [X] minutes." (Do not have the speaker removed unless there is a genuine safety threat.)
 
 ### Scenario 3: Attempt to Revisit a Decided Vote
 **Situation**: A member wants to reopen discussion on an item already voted upon.
@@ -410,7 +412,7 @@ Most council members who say "table it" actually mean "postpone it." Using the w
 For councils finding full RONR overly formal, consider alternatives designed for small legislative bodies:
 - **UNC School of Government**: *Suggested Rules of Procedure for a City Council* (4th ed. 2017) — eliminates much RONR complexity while maintaining core principles
 - **Ann MacFarlane**: *Mastering Council Meetings* — written specifically for local government
-- **Note**: The Illinois Municipal Code does not mandate a specific parliamentary procedure manual. Most municipalities adopt RONR by reference in their municipal code or council rules, but simplified alternatives are equally valid.
+- **Note**: Whether state law mandates a specific parliamentary procedure manual is a state-reference question; many state municipal codes do not. Most municipalities adopt RONR by reference in their municipal code or council rules, and where that choice is local, simplified alternatives are equally valid.
 
 ## Related Skills
 

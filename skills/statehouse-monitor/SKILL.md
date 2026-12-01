@@ -31,13 +31,15 @@ This is an automation-oriented companion to `intergovernmental-scan`. It is opti
 
 ### 0. Scope the Monitor
 
-Ask only what is needed:
+Proceed directly when the request and `watchers/statehouse-monitor.md` make the monitor clear. The things that define a monitor, and the default for each when nothing says otherwise:
 
-1. **"What should I watch?"** - full session, named bills, preemption topics, grants/funding, agency rules, or federal actions.
-2. **"What should trigger an alert?"** - bill movement, enacted law, effective date approaching, municipal mandate, preemption risk, comment deadline, or advocacy window.
-3. **"How often should this run?"** - weekly, daily during session, or topic-specific cadence.
+- **What to watch** - full session, named bills, preemption topics, grants/funding, agency rules, or federal actions. Default: the watchlist in the memory file, otherwise the policy priorities in `municipal.local.md`.
+- **What triggers an alert** - bill movement, enacted law, effective date approaching, municipal mandate, preemption risk, comment deadline, or advocacy window. Default: all of these.
+- **Cadence** - weekly, daily during session, or topic-specific. Default: changes since the last run in the memory file, otherwise a baseline.
 
-If the user already names the scope, proceed. If the user asks for a recurring setup, produce a self-contained automation prompt and recommended cadence, but do not subscribe, send, or post externally without explicit confirmation.
+State the defaults taken in one line at the top of the report. Ask one short question first only if the answer would change the report and can't be inferred from the request, the memory file or `municipal.local.md`.
+
+If the user asks for a recurring setup, produce a self-contained automation prompt and recommended cadence, but do not subscribe, send, or post externally without explicit confirmation.
 
 ### 1. Load Municipal Context
 
@@ -65,7 +67,9 @@ Prioritize official or high-quality sources:
 - Federal Register, Congress.gov, federal agency notices
 - Uploaded bill lists, league emails, or staff memos
 
-If web or connector access is unavailable, work from uploaded sources and clearly mark current status as unverified. Legislative status changes quickly; never rely on memory for current bill status.
+If web or connector access is unavailable, work from uploaded sources and clearly mark current status as unverified. Legislative status changes quickly, so current bill status always comes from a source opened in this run, not from memory.
+
+Cite a statute or code section only when it is printed in the supplied or retrieved materials or in the state reference, and tag which. When neither has it, write "confirm the governing statute with the clerk or attorney" in place of a citation; a citation from memory looks exactly like a verified one. A bill number and its text are cited from the legislature's own page when it was opened in this run.
 
 ### 4. Compare Against Prior Memory
 
@@ -87,25 +91,27 @@ If no prior memory exists, produce a baseline watchlist and status table.
 
 ### 5. Classify Findings
 
-🔴 **Alert Now**
+Every tier assignment states its reason and its source. The tier word alone does not tell the reader what to do or where to check.
+
+**Alert Now**
 - Direct mandate or compliance deadline
 - Preemption or restriction of local authority
 - Effective date, hearing, or comment deadline within 14 days
 - Fiscal exposure, grant match, or implementation cost likely above local threshold
 - Recommended advocacy position or council action
 
-🟡 **Monitor**
+**Monitor**
 - Bill movement with plausible municipal impact
 - Agency proposal with uncertain applicability
 - Municipal league alert requiring staff review
 - Grant/funding opportunity needing eligibility screening
 
-🟢 **Track Only**
+**Track Only**
 - Informational update
 - Low-impact bill movement
 - Topic remains inactive
 
-For decision-relevant claims, include confidence and provenance inline. Tag bill status, amendment summaries, effective dates, mandate/preemption conclusions, grant deadlines, fiscal estimates, and advocacy recommendations with sources such as `state legislature`, `bill text`, `municipal league`, `agency notice`, `Federal Register`, `state-reference/IL last_verified 2026-03-01`, or `model inference`.
+Tag each decision-relevant claim with its source. Bill status, amendment summaries, effective dates, mandate/preemption conclusions, grant deadlines, fiscal estimates, and advocacy recommendations carry a tag such as `[web: state legislature bill page, retrieved 2026-11-30]`, `[bill text §5]`, `[municipal league alert, dated]`, `[agency notice p.2]`, `[Federal Register notice, retrieved 2026-11-30]`, `[state-reference/IL, last verified 2026-03-01]`, `[arithmetic on ...]` for a figure this analysis computed, or `[not in the materials]` for an inference or estimate no source states. Do not add High/Medium/Low self-grades; the source tag, or the plain statement that there is no source, does that job.
 
 ### 6. Route Follow-Up
 
@@ -145,40 +151,39 @@ Show the update before writing. Keep it factual and public-record-adjacent; do n
 **Run Date**: [Date/time]
 **Watch Scope**: [Full session / topics / named bills]
 
-## Source and Confidence Notes
-- State reference: [state-reference/XX last_verified YYYY-MM-DD / stale / unavailable]
-- Current sources checked: [state legislature / agency / municipal league / uploaded source]
+## Sources
+- State reference: [state-reference/XX, last verified YYYY-MM-DD / past its freshness window / unavailable]
+- Current sources checked: [state legislature / agency / municipal league / uploaded source, with retrieval date]
 - Prior memory source: [watchers/statehouse-monitor.md / prior scan / none]
-- Claims requiring verification: [short list]
 
 ---
 
 ## Alerts
 
-### 🔴 Alert Now
+### Alert Now
 | Item | Change | Municipal Impact | Deadline | Next Step |
 |------|--------|------------------|----------|-----------|
-| [Bill/rule] | [Status change] *(Confidence: [High/Medium/Low]; provenance: [source])* | [Mandate/preemption/fiscal/etc.] | [Date] | [Action] |
+| [Bill/rule] | [Status change] [source tag] | [Mandate/preemption/fiscal/etc., the reason for the tier] | [Date] [source tag] | [Action] |
 
-### 🟡 Monitor
+### Monitor
 | Item | Status | Watch Reason | Next Check |
 |------|--------|--------------|------------|
-| [Bill/rule] | [Status] *(Confidence: [High/Medium/Low]; provenance: [source])* | [Reason] | [Date/cadence] |
+| [Bill/rule] | [Status] [source tag] | [Reason for the tier] | [Date/cadence] |
 
-### 🟢 Track Only
-- [Item]: [Brief status]
+### Track Only
+- [Item]: [Brief status] [source tag]
 
 ---
 
 ## Changes Since Last Run
 | Item | Prior Status | Current Status | Significance |
 |------|--------------|----------------|--------------|
-| [Bill/rule] | [Prior] | [Current] | [🔴/🟡/🟢] |
+| [Bill/rule] | [Prior] [source tag] | [Current] [source tag] | [Alert Now / Monitor / Track Only, with the reason] |
 
 ## Upcoming Deadlines
 | Date | Item | Action Needed |
 |------|------|---------------|
-| [Date] | [Bill/rule/grant/comment period] | [Action] |
+| [Date] [source tag] | [Bill/rule/grant/comment period] | [Action] |
 
 ## Recommended Follow-Up
 - [ ] [Run intergovernmental-scan on topic X]
@@ -203,6 +208,13 @@ Show the update before writing. Keep it factual and public-record-adjacent; do n
 - [Bill status, amendment text, or effective date]
 - [Preemption, home-rule, or mandate conclusion]
 - [Fiscal estimate, grant match, or implementation burden]
+
+## What was not checked / not on file
+<!-- Always include. Specific to this run, never boilerplate. Write "Nothing identified" only if that is true after looking. -->
+- [Sources not reachable this run: legislature site, agency notices, municipal league alerts, federal sources, state reference missing or past its freshness window]
+- [Materials expected and not found: current bill text, amendment, fiscal note, prior monitor log]
+- [Statuses, dates or impact conclusions above that rest on inference or a summary, not the official source]
+- [Questions only staff, the clerk or the attorney can answer]
 ```
 
 ## Recommended Automation Pattern
@@ -216,7 +228,7 @@ Run this monitor:
 Automation prompt:
 
 ```text
-Run /municipal-governance:statehouse-monitor for [municipality/state]. Watch [topics/bills/sources] for changes since the prior monitor log. Verify current status against official legislature, agency, federal, or municipal league sources where available. Flag mandates, preemption, deadlines, fiscal exposure, and advocacy windows. Include confidence/provenance, state-reference freshness, and no external sends or file updates without confirmation.
+Run /municipal-governance:statehouse-monitor for [municipality/state]. Watch [topics/bills/sources] for changes since the prior monitor log. Verify current status against official legislature, agency, federal, or municipal league sources where available. Flag mandates, preemption, deadlines, fiscal exposure, and advocacy windows. Give each tier assignment its reason, tag each decision-relevant claim with its source, note state-reference freshness, and end with what was not checked or not on file. No external sends or file updates without confirmation.
 ```
 
 ## Skills Referenced

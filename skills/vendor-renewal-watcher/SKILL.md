@@ -30,11 +30,13 @@ This watcher turns vendor contracts into an actionable renewal calendar. It is n
 
 ### 0. Scope the Watch
 
-Ask only what is needed:
+Proceed directly when the request, the supplied documents and `watchers/vendor-renewal-watcher.md` make the watch clear. The things that define a watch, and the default for each when nothing says otherwise:
 
-1. **"Are we watching one contract, a vendor category, or the whole vendor inventory?"**
-2. **"How far ahead should renewal alerts fire?"** - default to 180, 90, 60, and 30 days before notice deadline when dates are known.
-3. **"What matters most?"** - auto-renewal, cost increase, data ownership, service quality, open-source alternatives, council approval, or procurement compliance.
+- **Scope** - one contract, a vendor category, or the whole vendor inventory. Default: the contracts supplied with the request, otherwise the inventory in the memory file.
+- **Alert horizon** - default: the next 180 days, with alerts at 180, 90, 60, and 30 days before a notice deadline when dates are known.
+- **What matters most** - auto-renewal, cost increase, data ownership, service quality, open-source alternatives, council approval, or procurement compliance. Default: all of these, weighted by the priorities in `municipal.local.md`.
+
+State the defaults taken in one line at the top of the report (for example "Treated this as a whole-inventory watch over 180 days; say so if you want one contract"). Ask one short question first only if the answer would change the report and can't be inferred from the request, the documents, the memory file or `municipal.local.md`.
 
 If the user asks for a recurring watcher, produce a self-contained automation prompt and recommended cadence. Do not contact vendors, send notices, or update external systems without explicit confirmation.
 
@@ -55,6 +57,8 @@ Read `state-references/{STATE}.md` before making procurement, competitive biddin
 Check `last_verified`, `freshness_window_days`, and `verified_against`. If stale, missing, or lacking metadata, use it as background only and mark procurement conclusions for staff, attorney, or finance verification.
 
 Use `municipal-code` when available to check local purchasing code, contract authority, and approval thresholds. If unavailable, ask for local code excerpts or mark local procurement conclusions as unverified.
+
+Cite a statute or code section only when it is printed in the supplied or retrieved materials or in the state reference, and tag which. When neither has it, write "confirm the governing statute with the clerk or attorney" in place of a citation; a citation from memory looks exactly like a verified one.
 
 ### 3. Retrieve Contract Sources
 
@@ -80,7 +84,7 @@ For each contract, capture:
 - Service-level, breach, or cure provisions
 - Key integrations and operational dependencies
 
-Tag every date, dollar amount, notice window, and threshold with confidence/provenance.
+Tag every date, dollar amount, notice window, and threshold with its source: `[contract §8.3]`, `[renewal notice p.1]`, `[staff report p.2]`, `[municipal-code §X]` for a section retrieved in this session, `[state-reference/IL, last verified 2026-03-01]`, `[municipal.local.md]`, or `[arithmetic on ...]` for a figure this analysis computed from printed ones. For the terms a renewal decision turns on (notice period, auto-renewal, escalation), quote the contract's own words briefly. Where the source does not state a term, write "not stated in the contract" and do not estimate it. Do not add High/Medium/Low self-grades; the source tag, or the plain statement that there is no source, does that job.
 
 ### 5. Compare Against Prior Memory
 
@@ -102,20 +106,22 @@ If no prior memory exists, produce a baseline renewal calendar.
 
 ### 6. Classify Renewal Risk
 
-🔴 **Act Before Deadline**
+Every tier assignment states its reason and its source. The tier word alone does not tell the reader what to do or where to check.
+
+**Act Before Deadline**
 - Auto-renewal notice deadline within 90 days
 - Contract value exceeds council/procurement threshold
 - Escalation, cancellation fee, or term extension creates material fiscal exposure
 - Data export or transition rights are weak or missing
 - Critical system with no replacement lead time
 
-🟡 **Plan Review**
+**Plan Review**
 - Renewal within 6-12 months
 - Cost increase, service concerns, or strategic category needs evaluation
 - Contract terms are incomplete or unclear
 - Alternatives research would help before negotiation
 
-🟢 **Track**
+**Track**
 - Renewal more than 12 months away
 - Low-dollar/routine contract with clear termination terms
 - Recently evaluated with no material changes
@@ -158,36 +164,35 @@ Show the update before writing. Keep watcher records factual and avoid privilege
 **Watch Horizon**: [Dates]
 **Scope**: [One vendor / category / inventory]
 
-## Source and Confidence Notes
+## Sources
 - Contract sources reviewed: [uploaded / document-management / contract register / agenda packet]
 - Prior memory source: [watchers/vendor-renewal-watcher.md / prior vendor-evaluate / none]
-- State procurement reference: [state-reference/XX last_verified YYYY-MM-DD / stale / unavailable]
-- Local procurement source: [municipal-code / uploaded code excerpt / not verified]
-- Missing documents: [list or "none identified"]
+- State procurement reference: [state-reference/XX, last verified YYYY-MM-DD / past its freshness window / unavailable]
+- Local procurement source: [municipal-code / uploaded code excerpt / not checked]
 
 ---
 
 ## Renewal Alerts
 
-### 🔴 Act Before Deadline
+### Act Before Deadline
 | Vendor | Deadline | Risk | Next Step |
 |--------|----------|------|-----------|
-| [Vendor/product] | [Notice/renewal date] *(Confidence: [High/Medium/Low]; provenance: [source])* | [Auto-renewal/cost/data/procurement] | [Action] |
+| [Vendor/product] | [Notice/renewal date] [source tag] | [Auto-renewal/cost/data/procurement, the reason for the tier] | [Action] |
 
-### 🟡 Plan Review
+### Plan Review
 | Vendor | Renewal Timing | Watch Reason | Suggested Review |
 |--------|----------------|--------------|------------------|
-| [Vendor/product] | [Date/window] | [Reason] | [Date/workflow] |
+| [Vendor/product] | [Date/window] [source tag] | [Reason for the tier] | [Date/workflow] |
 
-### 🟢 Track
-- [Vendor/product]: [brief status]
+### Track
+- [Vendor/product]: [brief status and reason] [source tag]
 
 ---
 
 ## Renewal Calendar
 | Vendor | Product/Service | Term End | Notice Deadline | Annual Cost | Attention |
 |--------|-----------------|----------|-----------------|-------------|-----------|
-| [Vendor] | [Service] | [Date] | [Date/unknown] | $[X] | [🔴/🟡/🟢] |
+| [Vendor] | [Service] | [Date] [source tag] | [Date/unknown] [source tag] | $[X] [source tag] | [Act Before Deadline / Plan Review / Track] |
 
 ## Missing Information
 - [Contract or clause needed]
@@ -222,26 +227,32 @@ Show the update before writing. Keep watcher records factual and avoid privilege
 - [Procurement threshold or council approval requirement]
 - [Termination, auto-renewal, or data ownership interpretation]
 - [Cost projection or escalation assumption]
+
+## What was not checked / not on file
+<!-- Always include. Specific to this run, never boilerplate. Write "Nothing identified" only if that is true after looking. -->
+- [Sources not reachable this run: document repository, contract register, municipal code, state reference missing or past its freshness window]
+- [Materials expected and not found: contract, amendment, renewal notice, pricing exhibit, original approval]
+- [Dates, costs or terms above that rest on inference or arithmetic, not the contract's printed words]
+- [Questions only staff, finance, procurement, the clerk or the attorney can answer]
 ```
 
 ## Recommended Automation Pattern
 
 Run this watcher:
 - Monthly for the full vendor inventory
-- Weekly when any 🔴 renewal is inside 90 days
+- Weekly when any Act Before Deadline renewal is inside 90 days
 - After each council meeting where vendor contracts or amendments are approved
 - Immediately when a renewal notice, amendment, or price increase arrives
 
 Automation prompt:
 
 ```text
-Run /municipal-governance:vendor-renewal-watcher for [municipality]. Watch contracts and vendor inventory for renewal, auto-renewal, notice, escalation, procurement, and data-export deadlines in the next [horizon]. Compare against prior watcher memory if present. Include confidence/provenance and state/local procurement freshness. Do not contact vendors, send notices, update external systems, or write watcher memory without confirmation.
+Run /municipal-governance:vendor-renewal-watcher for [municipality]. Watch contracts and vendor inventory for renewal, auto-renewal, notice, escalation, procurement, and data-export deadlines in the next [horizon]. Compare against prior watcher memory if present. Give each tier assignment its reason, tag every date, dollar amount and threshold with its source, note state/local procurement freshness, and end with what was not checked or not on file. Do not contact vendors, send notices, update external systems, or write watcher memory without confirmation.
 ```
 
 ## Skills Referenced
 
-- `vendor-assessment` - lock-in, data portability, and build-vs-buy risk
-- `vendor-alternatives` - replacement tiers and open-source alternatives
+- `vendor-procurement` - lock-in, data portability, build-vs-buy risk, replacement tiers, and open-source alternatives
 - `vendor-evaluate` - deeper renewal evaluation
 - `public-finance` - fiscal impact and budget classification
 - `municipal-code-analysis` - procurement and contract authority lookup

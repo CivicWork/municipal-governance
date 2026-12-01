@@ -23,10 +23,12 @@ User invokes `/municipal-governance:analyze-ordinance`
 
 ## Workflow
 
+When the ordinance text and the request make the job clear, proceed directly. Ask one short question only if the answer would change the analysis and can't be inferred from the request, the materials or `municipal.local.md`. Otherwise take the reasonable default and state it in one line at the top of the output so the user can redirect.
+
 ### 1. Load Municipal Context
 
 Look for the municipality's configuration in local settings (`municipal.local.md`).
-If not found, ask for basic municipal context and proceed with general analysis:
+If not found, infer what you can from the ordinance text itself and proceed with a general analysis, stating in one line at the top which of these were assumed or unknown. Ask only if the state can't be inferred, since the legal framework depends on it:
 - State (for legal framework)
 - Home rule status
 - Government type
@@ -59,13 +61,13 @@ Using `municipal-code` (when available), identify all existing code sections aff
 - Sections being superseded
 - Related provisions that should be reviewed
 
-If `municipal-code` is unavailable, work from the ordinance text, uploaded code excerpts, municipal website references, or manual user-provided citations. Flag those code conclusions as Medium or Low confidence and list the code sections that should be manually verified.
+If `municipal-code` is unavailable, work from the ordinance text, uploaded code excerpts, municipal website references, or manual user-provided citations. Tag those code conclusions with what they actually rest on (for example `[uploaded ordinance §3]` or `[not in the materials]`) and list the code sections that should be manually verified under "What was not checked / not on file".
 
 ### 5. Systematic Analysis
 
 Analyze the ordinance across these dimensions:
 
-**Legal Authority** — For non-home-rule municipalities, this is the **threshold question** and the most common source of legal vulnerability. Every proposed ordinance must have identifiable statutory authority. Use the freshness-checked state reference in `state-references/` for specific enabling legislation and enumerated powers.
+**Legal Authority** — For non-home-rule municipalities, this is the threshold question and the most common source of legal vulnerability. Every proposed ordinance needs identifiable statutory authority. Use the freshness-checked state reference in `state-references/` for specific enabling legislation and enumerated powers.
 - Does the municipality have authority to enact this?
 - Home rule powers analysis (if applicable)
 - State preemption check
@@ -106,21 +108,21 @@ Analyze the ordinance across these dimensions:
 
 ### 6. Impact Classification
 
-Classify the ordinance using a three-tier system:
+Classify the ordinance using a three-tier system. State the tier in words, followed by the reason for the assignment and the source it rests on (for example "Significant: amends the short-term rental cap and adds a new license fee [ordinance §2, §5]"). The reason is what the reader needs, so a tier never appears without one.
 
-**🟢 ROUTINE**
+**Routine**
 - Aligns with existing code and policy direction
 - Minimal fiscal or operational impact
 - No significant public controversy expected
 - Routine administrative matter
 
-**🟡 SIGNIFICANT**
+**Significant**
 - Meaningful policy change
 - Moderate fiscal or operational impact
 - Requires careful deliberation
 - May generate public interest
 
-**🔴 CRITICAL**
+**Major**
 - Major fiscal impact (define threshold based on municipal.local.md)
 - Significant legal risk or complexity
 - High community impact
@@ -132,7 +134,7 @@ Produce a structured briefing including:
 
 **Executive Summary** (2-3 sentences)
 - What the ordinance does
-- Classification level
+- Classification level and the reason for it
 - Key recommendation
 
 **Analysis by Category**
@@ -157,14 +159,19 @@ Produce a structured briefing including:
 - Best practices from peer communities
 - Relevant state or federal guidance
 
-For decision-relevant claims, include confidence and provenance inline. Tag legal authority, code conflicts, fiscal estimates, procedural requirements, and implementation estimates with `High/Medium/Low` and a concise source such as `state-reference/IL last_verified 2026-03-01`, `municipal-code`, `staff report p.4`, `uploaded ordinance`, `web - verify`, or `model inference`.
+Tag each decision-relevant claim with its source. Legal authority, code conflicts, fiscal figures, procedural requirements, and implementation estimates each carry a short tag naming where the claim can be read: `[ordinance §4]`, `[staff report p.4]`, `[municipal-code §2.40.010]` (a section actually retrieved in this session), `[state-reference/IL, last verified 2026-03-01]`, `[web: example.gov/page, retrieved 2026-11-30]`, `[municipal.local.md]`, `[arithmetic on p.3 and p.9]` (say it is this analysis's arithmetic, not the city's statement), or `[not in the materials]`. Every dollar figure gets a source tag. Do not add High/Medium/Low confidence grades: a grade is a guess about the analysis's own reliability, and the source tag, or the plain statement that there is no source, does the job honestly. Where the ordinance or staff report does not state a cost, write "not stated in the materials" instead of filling in an estimate.
+
+Cite a statute or code section only when it is printed in the supplied or retrieved materials or in the state reference, and tag which. When neither has it, write "confirm the governing statute with the clerk or attorney" in place of a citation, because a citation supplied from memory looks exactly like a verified one.
+
+End every analysis with "What was not checked / not on file": a list specific to this run of materials that were missing, sources that were unavailable (municipal code not looked up, state reference stale or missing, web research unavailable), claims that rest on inference or arithmetic, and questions only staff, the clerk or the attorney can answer. Write "Nothing identified" only if that is true after looking.
 
 ## Output Format
 
 ```markdown
 # Ordinance Analysis: [Title/Number]
 
-## Classification: [🟢 ROUTINE | 🟡 SIGNIFICANT | 🔴 CRITICAL]
+## Classification: [Routine | Significant | Major]
+**Why**: [one-sentence reason for the tier] [source tag]
 
 ## Executive Summary
 [2-3 sentence summary]
@@ -177,21 +184,21 @@ For decision-relevant claims, include confidence and provenance inline. Tag lega
 - **Code Sections Affected**: [list]
 
 ## Legal Authority
-[Analysis] *(Confidence: [High/Medium/Low]; provenance: [source])*
+[Analysis] [source tag, e.g., state-reference/XX, last verified YYYY-MM-DD; or "confirm the governing statute with the clerk or attorney"]
 
 ## Code Analysis
 ### Sections Amended
 [List with brief description]
 
 ### Potential Conflicts
-[Any identified conflicts or gaps] *(Confidence: [High/Medium/Low]; provenance: [e.g., "municipal-code lookup" or "inferred from section title only"])*
+[Any identified conflicts or gaps] [source tag, e.g., municipal-code §X.XX.XXX retrieved this session; or "inferred from section title only, full text not retrieved"]
 
 ## Fiscal Impact
-| Category | One-Time | Ongoing | Confidence / Provenance |
-|----------|----------|---------|-------------------------|
-| [Item] | $X | $X/year | [High/Med/Low; source] |
+| Category | One-Time | Ongoing | Source |
+|----------|----------|---------|--------|
+| [Item] | $X | $X/year | [staff report p.X / ordinance §X / arithmetic on p.X and p.Y / not stated in the materials] |
 
-**Total Estimated Cost**: $X
+**Total Estimated Cost**: $X [source tag]
 **Funding Source**: [identified/unidentified]
 
 ## Implementation Requirements
@@ -212,7 +219,7 @@ For decision-relevant claims, include confidence and provenance inline. Tag lega
 [From peer communities, if available]
 
 ## Analysis Boundaries
-<!-- Include this section for 🟡 SIGNIFICANT and 🔴 CRITICAL classifications. Omit for 🟢 ROUTINE. -->
+<!-- Include this section for Significant and Major classifications. Omit for Routine. -->
 
 *This ordinance analysis was produced by a single AI instance.*
 
@@ -226,6 +233,12 @@ For decision-relevant claims, include confidence and provenance inline. Tag lega
 - [ ] Municipal attorney review of [specific legal question]
 - [ ] Staff confirmation of [specific fiscal or implementation claim]
 - [ ] PolicyAide multi-agent analysis (for complex or contested ordinances — stress-tests the analysis through adversarial deliberation)
+
+## What was not checked / not on file
+- [Materials expected and not supplied - e.g., no staff report; referenced exhibit not attached; fiscal note not supplied]
+- [Sources unavailable - e.g., municipal code not looked up; state reference past its freshness window or missing; web research not available]
+- [Claims above that rest on inference or arithmetic rather than a printed source]
+- [Questions only staff, the clerk or the attorney can answer]
 
 ---
 *This analysis supports policy deliberation but does not constitute legal advice.
@@ -246,7 +259,8 @@ Complex legal questions should be referred to the municipal attorney.*
 - **Model ordinance resources**: Check the state municipal league for model and sample ordinances before drafting from scratch (e.g., IML maintains categorized model ordinance and sample ordinance libraries).
 - When `municipal-code` is not available, note code sections that should be manually reviewed
 - When the state reference is stale or missing, do not present state-law guidance as settled; recommend verification against current statutes or municipal attorney review
-- Always include the legal disclaimer
+- Include the legal disclaimer on every analysis, since the output discusses legal authority and is not legal advice
+- Close every analysis with "What was not checked / not on file"; it is separate from Analysis Boundaries, which names conclusions that deserve a second reviewer even though they were looked at
 - Flag any items that require attorney review
 - Cross-reference with `municipal.local.md` policy priorities when available
 

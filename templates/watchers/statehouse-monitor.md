@@ -26,14 +26,14 @@ Track bills, agency actions, mandates, preemption risks, funding changes, hearin
 
 ## Current Status
 
-| Item | Status | Municipal Impact | Confidence/Provenance | Next Step |
-|------|--------|------------------|-----------------------|-----------|
+| Item | Status | Municipal Impact | Source | Next Step |
+|------|--------|------------------|--------|-----------|
 |  |  |  |  |  |
 
 ## Deadlines / Hearings / Effective Dates
 
-| Date | Item | Event | Action Needed | Confidence/Provenance |
-|------|------|-------|---------------|-----------------------|
+| Date | Item | Event | Action Needed | Source |
+|------|------|-------|---------------|--------|
 |  |  |  |  |  |
 
 ## Municipal Impact Notes

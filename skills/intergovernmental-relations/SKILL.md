@@ -11,11 +11,13 @@ description: >
 
 ## State-Specific Requirements
 
-This skill provides general frameworks for intergovernmental relations, home rule analysis, and preemption assessment. **Before providing any guidance on home rule, preemption, or intergovernmental authority, you MUST read `state-references/{STATE}.md`** (where {STATE} is the state abbreviation from `municipal.local.md`, e.g., `state-references/IL.md` for Illinois). Do not give generic answers when a state reference exists — read it and cite the specific constitutional provisions, enabling statutes, and current preemption landscape.
+This skill provides general frameworks for intergovernmental relations, home rule analysis, and preemption assessment. Read `state-references/{STATE}.md` before giving guidance on home rule, preemption, or intergovernmental authority (where {STATE} is the state abbreviation from `municipal.local.md`, e.g., `state-references/IL.md` for Illinois): constitutional provisions, enabling statutes, and the current preemption landscape live there, not in this skill. Do not give generic answers when a state reference exists; read it and cite the specifics from it.
 
 Check the state reference freshness metadata (`last_verified`, `freshness_window_days`, `verified_against`) before relying on home rule thresholds, enabling statutes, preemption landscape, mandates, or intergovernmental authority. If the reference is missing, stale, or lacks metadata, use it only as background and verify current status through state statutes, legislative sources, municipal league materials, or municipal attorney review.
 
-**Critical for non-home-rule municipalities**: The distinction between home rule and non-home-rule authority is the most fundamental legal question for the target audience. Non-home-rule municipalities operate under Dillon's Rule — they possess only powers expressly granted by state law. Every recommendation must be evaluated against this constraint. See the state reference for constitutional framework, population thresholds, and specific limitations.
+**For non-home-rule municipalities**: The distinction between home rule and non-home-rule authority is the most fundamental legal question for the target audience. Non-home-rule municipalities operate under Dillon's Rule — they possess only powers expressly granted by state law. Every recommendation must be evaluated against this constraint. See the state reference for constitutional framework, population thresholds, and specific limitations.
+
+Cite a statute or code section only when it is printed in the supplied or retrieved materials or in the state reference, and tag which (for the state reference, include its `last_verified` date). When neither has it, write "confirm the governing statute with the clerk or attorney" in place of a citation; a citation from memory looks exactly like a verified one.
 
 ## Overview
 
@@ -61,7 +63,7 @@ Local governments operate within a complex web of federal, state, and regional r
 ### State-Specific Home Rule Rules
 
 Home rule provisions vary significantly by state. Check `municipal.local.md` for your state's framework. Common patterns include:
-- **Population thresholds** for automatic home rule status (e.g., 25,000 in Illinois)
+- **Population thresholds** for automatic home rule status (the figure is in the state reference)
 - **Referendum adoption** for non-qualifying municipalities
 - **Concurrent vs. exclusive** preemption mechanisms
 - **Subject-matter exclusions** (e.g., income tax, certain licensing)
@@ -83,7 +85,7 @@ Consult your state constitution and municipal code for the specific grant of hom
 - Telecommunications
 - Ride-sharing regulation
 
-Note: Some areas commonly assumed to be preempted are actually local authority in many states. Check the state reference — e.g., in Illinois, plastic bag/environmental regulation and short-term rental regulation are NOT preempted.
+Note: Some areas commonly assumed to be preempted are actually local authority in many states (plastic bag regulation and short-term rental regulation are common examples). Check the state reference before treating any topic as preempted or as open to local regulation.
 
 ### Responding to Preemption
 1. Verify preemption applies (scope analysis)
@@ -186,7 +188,7 @@ Note: Some areas commonly assumed to be preempted are actually local authority i
 - 2 CFR 200 (Uniform Guidance)
 - OMB circulars
 - Program-specific requirements
-- Single Audit Act (if > $750K federal)
+- Single Audit Act (applies above a federal expenditure threshold set in 2 CFR 200; confirm the current figure with finance staff or the auditor)
 
 ## Legislative Advocacy
 
@@ -290,7 +292,7 @@ Has the state regulated the subject so comprehensively that it has "occupied the
 ### Step 3: Conflict Preemption
 Does the proposed local ordinance directly conflict with state law?
 - A conflict exists when compliance with both is impossible, or when the local ordinance frustrates the purpose of the state law
-- A local ordinance that is MORE restrictive than state law is not necessarily in conflict — many states permit "stricter than" local regulation unless the state statute sets both a floor and a ceiling
+- A local ordinance that is more restrictive than state law is not necessarily in conflict — many states permit "stricter than" local regulation unless the state statute sets both a floor and a ceiling
 - **If conflict exists** → State law controls. Modify the local ordinance to eliminate the conflict.
 - **If no conflict** → Proceed to Step 4.
 
@@ -330,7 +332,7 @@ Before submitting any grant application:
 - [ ] Timeline includes milestones and is achievable
 - [ ] Evaluation plan specifies measurable outcomes
 - [ ] Letters of support from partners are included
-- [ ] Application has been reviewed by someone who has NOT been involved in drafting
+- [ ] Application has been reviewed by someone who has not been involved in drafting
 - [ ] All required attachments and certifications are included
 
 ## Legislative Impact Assessment Template
@@ -349,8 +351,8 @@ SUMMARY (2-3 sentences)
 [What the bill does]
 
 DIRECT MUNICIPAL IMPACT
-- Revenue: [Increase / Decrease / Neutral — estimated $X]
-- Expenditure: [Increase / Decrease / Neutral — estimated $X]
+- Revenue: [Increase / Decrease / Neutral — estimated $X, with the source of the figure or "estimate, not in the materials"]
+- Expenditure: [Increase / Decrease / Neutral — estimated $X, with the source of the figure or "estimate, not in the materials"]
 - Authority: [Expands / Restricts / Neutral — describe]
 - Operations: [Changes required — describe]
 
@@ -365,6 +367,12 @@ RECOMMENDED ACTION
 
 DEADLINE
 [When action must be taken to be effective]
+
+SOURCES
+[Bill text and version read, with retrieval date; fiscal note; league analysis]
+
+WHAT WAS NOT CHECKED / NOT ON FILE
+[Bill text not read in full, amendments not reviewed, figures that are estimates, questions for the attorney or finance staff]
 ```
 
 ## Related Skills

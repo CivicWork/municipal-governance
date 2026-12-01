@@ -25,8 +25,8 @@ Track vendor contract terms, renewal windows, notice deadlines, auto-renewals, e
 
 ## Current Watchlist / Open Items
 
-| Vendor | Term End | Notice Deadline | Renewal Type | Annual Cost | Risk Tier | Confidence/Provenance |
-|--------|----------|-----------------|--------------|-------------|-----------|-----------------------|
+| Vendor | Term End | Notice Deadline | Renewal Type | Annual Cost | Risk Tier | Source |
+|--------|----------|-----------------|--------------|-------------|-----------|--------|
 |  |  |  | unknown | unknown | unknown |  |
 
 ## Missing Contract Terms

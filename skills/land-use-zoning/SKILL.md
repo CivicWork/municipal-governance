@@ -11,11 +11,13 @@ description: >
 
 ## State-Specific Requirements
 
-This skill provides general frameworks for zoning and land use analysis. **Before providing any zoning or land use guidance, you MUST read `state-references/{STATE}.md`** (where {STATE} is the state abbreviation from `municipal.local.md`, e.g., `state-references/IL.md` for Illinois). Do not give generic answers when a state reference exists — read it and cite the specific enabling authority, procedural deadlines, legal standards, and court-established reasonableness tests.
+This skill provides general frameworks for zoning and land use analysis. Read `state-references/{STATE}.md` before giving zoning or land use guidance (where {STATE} is the state abbreviation from `municipal.local.md`, e.g., `state-references/IL.md` for Illinois): enabling authority, procedural deadlines, legal standards, and court-established reasonableness tests live there, not in this skill. Do not give generic answers when a state reference exists; read it and cite the specifics from it.
 
 Check the state reference freshness metadata (`last_verified`, `freshness_window_days`, `verified_against`) before relying on enabling authority, hearing notice periods, decision deadlines, appeal windows, preemption, or court-established standards. If the reference is missing, stale, or lacks metadata, treat it as background only and recommend verification against current statutes, local counsel, planning staff, or the municipal attorney before action.
 
-**Critical for non-home-rule municipalities**: Zoning authority derives entirely from state enabling legislation. Non-home-rule municipalities can only exercise powers explicitly granted. The state reference identifies the specific statutory sections, enumerated powers, notice periods, decision deadlines, and appeal timelines that govern all zoning actions.
+**For non-home-rule municipalities**: Zoning authority derives entirely from state enabling legislation. Non-home-rule municipalities can only exercise powers explicitly granted. The state reference identifies the specific statutory sections, enumerated powers, notice periods, decision deadlines, and appeal timelines that govern all zoning actions.
+
+Cite a statute or code section only when it is printed in the supplied or retrieved materials or in the state reference, and tag which (for the state reference, include its `last_verified` date). When neither has it, write "confirm the governing statute with the clerk or attorney" in place of a citation; a citation from memory looks exactly like a verified one.
 
 ## Overview
 
@@ -116,7 +118,7 @@ Zoning is the primary tool municipalities use to regulate land use. It divides t
 ### Variance
 1. Application submitted
 2. Staff review
-3. Public notice (see state reference for required notice period, e.g., Illinois requires 15-day newspaper publication)
+3. Public notice (see the state reference for the required notice period and publication method)
 4. Public hearing (typically Zoning Board of Appeals)
 5. Findings required — applicant must demonstrate **"unnecessary hardship"** or **"practical difficulty"**:
    - Hardship (not self-created)
@@ -124,8 +126,8 @@ Zoning is the primary tool municipalities use to regulate land use. It divides t
    - Not merely financial
    - Minimum variance necessary
    - Not contrary to public interest
-6. Decision deadline — see state reference (e.g., Illinois requires action within 90 days of hearing)
-7. Appeal — see state reference for appeal timeline (e.g., Illinois: 45 days under Administrative Review Law)
+6. Decision deadline — see the state reference for the exact period
+7. Appeal — see the state reference for the appeal timeline and governing statute
 
 Note: Variances involve a distinct legal test from special use permits. Special uses evaluate **compatibility** of an otherwise-permitted use at a specific location; variances evaluate whether **hardship** justifies a deviation from standards.
 

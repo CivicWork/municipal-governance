@@ -80,6 +80,7 @@ ATTACHMENTS
 - Identify funding source
 - Note ongoing vs. one-time
 - Include indirect costs
+- Give the source of each figure (document and page), and say when a number is an estimate
 
 ## Ordinances
 
@@ -131,6 +132,7 @@ _______________________
 - Use "may" for permissive authority
 - Define terms consistently
 - Cross-reference related code sections
+- In recitals and authority clauses, cite a statute or code section only when it is printed in the supplied or retrieved materials or in the state reference, and tag which (for the state reference, include its `last_verified` date). When neither has it, write "confirm the governing statute with the clerk or attorney" in place of a citation; a citation from memory looks exactly like a verified one.
 - Include severability clause
 - Specify effective date
 

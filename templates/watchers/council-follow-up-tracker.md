@@ -20,8 +20,8 @@ Track public meeting follow-ups, staff directives, deferred items, promised repo
 
 ## Open Follow-Ups
 
-| Item | Source Meeting/Date | Owner | Due/Return Date | Status | Confidence/Provenance |
-|------|---------------------|-------|-----------------|--------|-----------------------|
+| Item | Source Meeting/Date | Owner | Due/Return Date | Status | Source |
+|------|---------------------|-------|-----------------|--------|--------|
 |  |  | unknown | unknown | open |  |
 
 ## Upcoming Agenda Linkage

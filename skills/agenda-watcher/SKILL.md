@@ -17,7 +17,7 @@ User invokes `/municipal-governance:agenda-watcher`
 
 ## Purpose
 
-This is a watcher workflow: it can run manually or as the prompt for a scheduled automation. It does not replace `agenda-synthesis` or `meeting-prep`; it decides whether there is something new worth synthesizing or preparing for.
+This is a watcher workflow: it can run manually or as the prompt for a scheduled automation. It does not replace `meeting-prep` (full preparation or its quick-rundown mode); it decides whether there is something new worth a rundown or full preparation.
 
 ## Inputs
 
@@ -31,11 +31,13 @@ This is a watcher workflow: it can run manually or as the prompt for a scheduled
 
 ### 0. Scope the Watch
 
-Ask only what is needed:
+Proceed directly when the request and `watchers/agenda-watcher.md` make the watch clear. The things that define a watch, and the default for each when nothing says otherwise:
 
-1. **"Which bodies should I watch?"** - council, committee of the whole, planning commission, zoning board, finance committee, or all configured bodies.
-2. **"How far ahead should I look?"** - default to the next 14 days if the user does not specify.
-3. **"What should count as an alert?"** - new packet posted, agenda changed, addendum posted, high-dollar item, ordinance, public hearing, executive session, or anything new.
+- **Bodies watched** - council, committee of the whole, planning commission, zoning board, finance committee. Default: the bodies named in the request or the watcher memory file, otherwise all bodies configured in `municipal.local.md`.
+- **Look-ahead window** - default: the next 14 days.
+- **What counts as an alert** - new packet posted, agenda changed, addendum posted, high-dollar item, ordinance, public hearing, executive session. Default: all of these.
+
+State the defaults taken in one line at the top of the report (for example "Watched all configured bodies for the next 14 days; say so if you want a narrower watch"). Ask one short question first only if the answer would change the report and can't be inferred from the request, the memory file or `municipal.local.md`.
 
 If the user asks to set this up as a recurring watcher, produce a self-contained automation prompt and recommended cadence, but do not create, send, post, or subscribe to anything outside the workspace without explicit confirmation.
 
@@ -89,32 +91,34 @@ When no prior memory is available, produce a baseline watch report instead of pr
 
 ### 5. Classify Watch Findings
 
-Use three tiers:
+Use three tiers, named in words. Every tier assignment states its reason and its source. The tier word alone does not tell the reader what to do or where to check.
 
-🔴 **Alert Now**
+**Alert Now**
 - Agenda or packet posted for a meeting within 7 days and not yet synthesized
 - Addendum or revised agenda changes an action item
 - New ordinance, code amendment, public hearing, large fiscal item, vendor contract, or executive session appears
 - State-law or local-procedure deadline may be close
 
-🟡 **Monitor**
+**Monitor**
 - Packet not yet posted for a scheduled meeting
 - Item appears likely significant but lacks staff report or fiscal detail
 - Staff report or attachment is missing
 - Meeting notice is posted but agenda details are incomplete
 
-🟢 **No Action**
+**No Action**
 - No new agenda activity
 - Routine packet posted with no threshold flags
 - Previously watched item unchanged
 
-For decision-relevant claims, include confidence and provenance inline. Tag meeting dates, posting status, item changes, fiscal thresholds, public-hearing/procedural flags, and recommended next actions with sources such as `agenda URL`, `packet p.4`, `document-management`, `state-reference/IL last_verified 2026-03-01`, `prior watcher log`, or `model comparison`.
+Tag each decision-relevant claim with its source. Meeting dates, posting status, item changes, fiscal thresholds, public-hearing/procedural flags, and recommended next actions carry a tag such as `[web: agenda page URL, retrieved 2026-11-30]`, `[packet p.4]`, `[document-management: file name]`, `[state-reference/IL, last verified 2026-03-01]`, `[municipal.local.md]`, `[prior watcher log]`, or `[not in the materials]` when a change or flag is inferred from comparison and no source states it. Every dollar figure carries the document and page it was read from. Do not add High/Medium/Low self-grades; the source tag, or the plain statement that there is no source, does that job.
+
+Cite a statute or code section only when it is printed in the supplied or retrieved materials or in the state reference, and tag which. When neither has it, write "confirm the governing statute with the clerk or attorney" in place of a citation; a citation from memory looks exactly like a verified one.
 
 ### 6. Recommend Follow-Up
 
 For each flagged item, recommend the next workflow:
-- `agenda-synthesis` for a quick packet summary
-- `meeting-prep` for consequential meetings or undecided votes
+- `meeting-prep` in quick-rundown mode for a quick packet summary
+- `meeting-prep` in full for consequential meetings or undecided votes
 - `analyze-ordinance` for code amendments
 - `budget-review` for major fiscal items
 - `vendor-evaluate` for contracts or renewals
@@ -150,28 +154,27 @@ Show the proposed update before writing. Treat watcher logs as public-record-adj
 **Watch Window**: [Dates]
 **Bodies Watched**: [List]
 
-## Source and Confidence Notes
+## Sources
 - Agenda source checked: [public URL / agenda-management / document-management / upload]
 - Prior memory source: [watchers/agenda-watcher.md / briefing-book.md / none]
-- State reference: [state-reference/XX last_verified YYYY-MM-DD / stale / unavailable]
-- Missing or unverified materials: [list or "none identified"]
+- State reference: [state-reference/XX, last verified YYYY-MM-DD / past its freshness window / unavailable]
 
 ---
 
 ## Alerts
 
-### 🔴 Alert Now
+### Alert Now
 | Meeting | Change | Why It Matters | Next Step |
 |---------|--------|----------------|-----------|
-| [Date/body] | [New packet/addendum/item change] *(Confidence: [High/Medium/Low]; provenance: [source])* | [Reason] | [agenda-synthesis / meeting-prep / other] |
+| [Date/body] | [New packet/addendum/item change] [source tag] | [Reason for the tier] | [meeting-prep quick rundown / meeting-prep / other] |
 
-### 🟡 Monitor
+### Monitor
 | Meeting | Status | Watch Reason | Check Again |
 |---------|--------|--------------|-------------|
-| [Date/body] | [Packet pending / missing attachment] | [Reason] | [Date/cadence] |
+| [Date/body] | [Packet pending / missing attachment] [source tag] | [Reason for the tier] | [Date/cadence] |
 
-### 🟢 No Action
-- [Meetings or sources checked with no material change]
+### No Action
+- [Meetings or sources checked with no material change] [source tag]
 
 ---
 
@@ -180,10 +183,10 @@ Show the proposed update before writing. Treat watcher logs as public-record-adj
 ### [Meeting Date] - [Body]
 | Item | Prior State | Current State | Attention |
 |------|-------------|---------------|-----------|
-| [Item #/title] | [Prior] | [Current] *(Confidence: [High/Medium/Low]; provenance: [source])* | [🔴/🟡/🟢] |
+| [Item #/title] | [Prior] [source tag] | [Current] [source tag] | [Alert Now / Monitor / No Action, with the reason] |
 
 ## Recommended Follow-Up
-- [ ] [Run agenda-synthesis for meeting X]
+- [ ] [Run meeting-prep (quick rundown) for meeting X]
 - [ ] [Ask clerk/staff for missing packet Y]
 - [ ] [Watch again on date/time]
 
@@ -211,6 +214,13 @@ Show the proposed update before writing. Treat watcher logs as public-record-adj
 - [Posting deadline, public-hearing, executive-session, or final-action conclusion]
 - [Fiscal threshold or contract authority flag]
 - [Agenda change inferred from incomplete or inconsistent sources]
+
+## What was not checked / not on file
+<!-- Always include. Specific to this run, never boilerplate. Write "Nothing identified" only if that is true after looking. -->
+- [Sources not reachable this run: agenda system, document repository, public agenda page, state reference missing or past its freshness window]
+- [Materials expected and not found: packet, staff report, attachment, addendum]
+- [Dates, changes or flags above that rest on inference or comparison with prior memory, not a printed source]
+- [Questions only staff, the clerk or the attorney can answer]
 ```
 
 ## Recommended Automation Pattern
@@ -224,13 +234,12 @@ For recurring use, run this watcher:
 Automation prompt:
 
 ```text
-Run /municipal-governance:agenda-watcher for [municipality]. Watch [bodies] for the next [window]. Check configured public agenda sources and available document-management sources. Compare against prior watcher memory if present. Report only new or changed agenda materials, missing packets, and items that should trigger agenda-synthesis, meeting-prep, analyze-ordinance, budget-review, or vendor-evaluate. Include confidence/provenance and do not send external notifications or update files without confirmation.
+Run /municipal-governance:agenda-watcher for [municipality]. Watch [bodies] for the next [window]. Check configured public agenda sources and available document-management sources. Compare against prior watcher memory if present. Report only new or changed agenda materials, missing packets, and items that should trigger meeting-prep (quick rundown or full), analyze-ordinance, budget-review, or vendor-evaluate. Give each tier assignment its reason, tag each decision-relevant claim with its source, and end with what was not checked or not on file. Do not send external notifications or update files without confirmation.
 ```
 
 ## Skills Referenced
 
-- `agenda-synthesis` - quick synthesis once a packet is found
-- `meeting-prep` - deeper preparation for flagged meetings
+- `meeting-prep` - quick rundown once a packet is found, and deeper preparation for flagged meetings
 - `open-meetings-foia` - notice, public-meeting, public-records, and executive-session caution
 - `public-finance` - fiscal threshold flagging
 - `municipal-code-analysis` - ordinance/code amendment follow-up

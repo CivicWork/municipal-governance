@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Track upcoming meeting agendas, packets, addenda, revised notices, and materials that may need `agenda-synthesis`, `meeting-prep`, or another municipal-governance workflow.
+Track upcoming meeting agendas, packets, addenda, revised notices, and materials that may need `meeting-prep` (quick rundown or full preparation) or another municipal-governance workflow.
 
 ## Last Checked
 
@@ -31,14 +31,14 @@ Track upcoming meeting agendas, packets, addenda, revised notices, and materials
 
 ## Current Agenda/Packet Status
 
-| Meeting | Current Version or Posting | Confidence/Provenance | Follow-Up |
-|---------|----------------------------|-----------------------|-----------|
+| Meeting | Current Version or Posting | Source | Follow-Up |
+|---------|----------------------------|--------|-----------|
 |  |  |  |  |
 
 ## New or Changed Items
 
-| Meeting | Item | Change | Attention | Confidence/Provenance | Next Step |
-|---------|------|--------|-----------|-----------------------|-----------|
+| Meeting | Item | Change | Attention | Source | Next Step |
+|---------|------|--------|-----------|--------|-----------|
 |  |  |  |  |  |  |
 
 ## Items Needing Follow-Up Workflows

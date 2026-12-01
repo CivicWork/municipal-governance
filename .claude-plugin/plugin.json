@@ -1,7 +1,7 @@
 {
   "name": "municipal-governance",
-  "version": "0.6.0",
-  "description": "AI-powered productivity plugin for local government elected officials and staff. Automates ordinance analysis, meeting preparation, policy research, constituent communications, budget review, vendor evaluation, watcher workflows, and more — all configurable to your municipality's specific code, procedures, and priorities.",
+  "version": "0.7.0",
+  "description": "AI-powered productivity plugin for local government elected officials and staff. Automates ordinance analysis, meeting preparation, policy research, constituent communications, budget review, vendor evaluation, peer-city comparison, watcher workflows, and more, with page-cited sources and an explicit list of what was not checked. Configurable to your municipality's code, procedures, and priorities.",
   "author": {
     "name": "CivicWork"
   },
@@ -26,6 +26,7 @@
     "grant-monitoring",
     "contract-renewals",
     "legislative-monitoring",
-    "follow-up-tracking"
+    "follow-up-tracking",
+    "peer-comparison"
   ]
 }

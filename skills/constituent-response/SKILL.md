@@ -25,6 +25,8 @@ User invokes `/municipal-governance:constituent-response`
 
 ## Workflow
 
+When the message and the request make the job clear, draft directly. Infer tone, response type and responder role from the message, the request and `municipal.local.md`. Ask one short question only if the answer would change the draft and can't be inferred (for example, the official's position on a contested issue the constituent asks about). Otherwise take the reasonable default and state it in one line above the draft ("Drafted as a substantive reply from the council member in a warm tone; say so if you wanted an acknowledgment only").
+
 ### 1. Analyze the Incoming Message
 
 Identify:
@@ -61,6 +63,10 @@ Using available tools when authenticated or installed:
 - Web search: General information if needed
 
 If connectors are unavailable, work from the message, uploaded materials, official municipal sources, or user-provided context. Do not imply prior correspondence, policies, or council actions were reviewed unless they were actually retrieved.
+
+Keep track of where each fact in the draft comes from (the constituent's message, an uploaded document and page, a code section retrieved this session, `municipal.local.md`, a web page opened this session) so the Response Notes can list it. The source tags go in the notes to the official, not in the letter.
+
+Cite a statute or code section in the letter only when it is printed in the supplied or retrieved materials or in the state reference. When neither has it, leave the citation out of the letter and note "confirm the governing statute with the clerk or attorney" for the official, because a citation supplied from memory looks exactly like a verified one and the letter goes out under the official's name.
 
 ### 4. Draft Response
 
@@ -128,8 +134,8 @@ Structure based on best practices:
 - [Point 1]
 - [Point 2]
 
-**Information sources**:
-- [Source used]
+**Sources for facts in the draft**:
+- [Fact or figure in the letter] - [source tag, e.g., constituent's message / uploaded memo p.2 / municipal-code §X.XX.XXX retrieved this session / web: URL, retrieved YYYY-MM-DD / municipal.local.md / not in the materials]
 
 **Follow-up needed**:
 - [ ] [Any follow-up action]
@@ -137,7 +143,16 @@ Structure based on best practices:
 **Routing**:
 - CC: [If anyone should be copied]
 - Forward to: [If referral needed]
+
+## What was not checked / not on file
+<!-- A note to the official. It sits after the draft and is never part of the letter text. -->
+- [Materials not on file - e.g., prior correspondence with this constituent not retrieved; the policy or ordinance referred to was not supplied]
+- [Sources unavailable - e.g., municipal code not looked up; service-request or case status not checked]
+- [Statements in the draft that rest on inference rather than a printed source - confirm before sending]
+- [Questions only staff, the clerk or the attorney can answer - e.g., timelines or commitments the letter mentions]
 ```
+
+The "What was not checked / not on file" list is for the official only. Keep it, the source tags and the response notes out of the letter itself, so the text between the two rules can be sent as written once the official has confirmed it.
 
 ## Response Templates
 
@@ -262,15 +277,15 @@ attend council meeting / etc.].
 
 - **Response time benchmarks**: Initial acknowledgment within **24-48 hours**; substantive response within **3-5 business days**. For part-time council members without dedicated staff, route constituent service requests through the city manager/administrator per council-manager government protocol.
 - **Available CRM tools for small municipalities**: CivicPlus (integrates with municipal websites), CivicTrack (purpose-built for elected officials), Polco (NLC partnership for community engagement). Even basic systems reduce response tracking burden for part-time officials.
-- Always match formality to the constituent's communication
-- Never be defensive or dismissive
+- Match formality to the constituent's communication
+- Avoid a defensive or dismissive tone; it escalates the exchange and reflects on the municipality
 - Acknowledge valid frustrations even when you can't resolve them
 - Be honest about what you can and cannot do
 - Avoid promising what you can't deliver
 - Use plain language, not bureaucratic jargon
 - Proofread carefully - this represents the municipality
 - Flag responses with high public visibility or community sensitivity for review
-- This skill produces a draft only. Never transmit a response through a connected email, messaging, CRM, or communication connector without showing the final text and getting explicit user confirmation in the current session.
+- This skill produces a draft only. Do not transmit a response through a connected email, messaging, CRM, or communication connector without showing the final text and getting explicit user confirmation in the current session.
 - Treat constituent communications and draft replies as public-record-adjacent. Avoid unnecessary private constituent details, closed-session material, privileged legal advice, campaign strategy, or electioneering content in official-government responses.
 - **FOIA requests**: If a constituent message is actually a public records request (FOIA), do not attempt a substantive response. Instead, acknowledge receipt and route to the designated FOIA officer listed in `municipal.local.md`. FOIA requests have legal deadlines and procedures that must be followed.
 - **Threatening or abusive communications**: If a message contains threats of violence, route to law enforcement immediately. For abusive but non-threatening messages, respond briefly and professionally, acknowledge any legitimate underlying concern, and do not engage with the hostile tone. If harassment is persistent, consult the municipal attorney about appropriate steps.

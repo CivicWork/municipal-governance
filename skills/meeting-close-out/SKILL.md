@@ -31,17 +31,15 @@ The close-out takes 5-10 minutes and creates the institutional memory that makes
 
 ### 0. Identify the Meeting
 
-Check `municipal.local.md` for meeting schedule to confirm which meeting this is. If ambiguous, ask:
+Check `municipal.local.md` for the meeting schedule and the user's request to work out which meeting this is (regular session, committee of the whole, special meeting, etc.). When it is clear, proceed. If it is ambiguous and can't be inferred, ask one short question ("Which meeting are we closing out?"). If there is a reasonable default, such as the most recent scheduled meeting, take it and say so in one line at the top of the summary.
 
-**"Which meeting are we closing out?"** — Regular session, committee of the whole, special meeting, etc.
-
-If the user already ran `meeting-prep` or `agenda-synthesis` for this meeting, load that session log entry from `briefing-book.md` to pre-populate the agenda items. This means the user only needs to supply *what changed* from the briefing — not re-describe the whole agenda.
+If the user already ran `meeting-prep` (full briefing or quick rundown) for this meeting, load that session log entry from `briefing-book.md` to pre-populate the agenda items. This means the user only needs to supply *what changed* from the briefing — not re-describe the whole agenda.
 
 ### 1. Capture Decisions
 
-Walk through the agenda items (from the briefing if available, or from scratch):
+Start from what the user already gave (notes, a rough summary, a one-line recap) and from the briefing if one exists. Fill in what is there, and ask only about gaps that matter for the record, such as a missing vote result on an action item. Do not walk the user through every item as a questionnaire.
 
-For each action item, ask or confirm:
+For each action item, capture:
 - **Vote result**: Passed/failed, vote count, and roll call if the user knows it
 - **Amendments**: Any changes to the item as presented
 - **Key discussion**: 1-2 sentences on what drove the debate (not a transcript — just the substance)
@@ -68,7 +66,7 @@ For public hearings:
 
 ### 4. Capture Surprises
 
-Ask: **"Anything happen that wasn't in the briefing or that you didn't expect?"**
+Record anything the user mentions that wasn't in the briefing or that they didn't expect. If their notes don't touch on it, one short closing question is fine ("Anything happen that wasn't in the briefing?").
 
 This is valuable because it calibrates future briefings — if the plugin consistently misses certain types of developments, that's signal.
 
@@ -89,6 +87,8 @@ Write the close-out entry to `briefing-book.md`:
    - Remove items that are fully resolved (passed and implemented, or withdrawn)
 3. **Council Dynamics section**: Update if new voting pattern data was provided
 
+Record only what the user reported or what is printed in the supplied materials (agenda, packet, minutes), and say which. Do not fill in a vote count, roll call or motion wording the user did not give. Cite a statute or code section (for example a vote threshold or notice requirement) only when it is printed in the supplied or retrieved materials or in the state reference; otherwise write "confirm the governing statute with the clerk or attorney" in place of a citation from memory.
+
 Before writing, treat `briefing-book.md` as potentially public-record-adjacent. Do not record closed-session content, privileged legal advice, confidential constituent casework, private personnel details, campaign strategy, or personal political notes unless the user explicitly requests a separate non-governmental note outside the briefing book.
 
 ## Output Format
@@ -102,9 +102,9 @@ Display the close-out summary to the user before writing to the briefing book, s
 
 ## Decisions
 
-| Item | Action | Vote | Notes |
-|------|--------|------|-------|
-| [Item title] | Passed / Failed / Deferred / Received | [X-Y] or [Unanimous] | [Key detail] |
+| Item | Action | Vote | Notes | Source |
+|------|--------|------|-------|--------|
+| [Item title] | Passed / Failed / Deferred / Received | [X-Y] or [Unanimous] or [not stated] | [Key detail] | [official's notes / minutes p.X / packet p.X] |
 
 ## Discussion Highlights
 - [Item]: [1-2 sentence summary of substantive debate]
@@ -119,6 +119,12 @@ Display the close-out summary to the user before writing to the briefing book, s
 
 ## Surprises / Divergence from Briefing
 - [What happened that wasn't anticipated]
+
+## What was not checked / not on file
+- [Materials not on file - e.g., no prior briefing for this meeting; official minutes not yet available; packet not supplied]
+- [Outcomes recorded from the official's recollection only, not checked against minutes or video]
+- [Vote counts, roll calls, amendment wording or return dates that were not given]
+- [Questions only staff or the clerk can answer - e.g., exact motion language, effective dates]
 
 ---
 
@@ -137,12 +143,11 @@ After the user confirms (or corrects), write to `briefing-book.md`.
 - This skill is conversational, not analytical. Meet the user where they are — if they give a quick "bag ban passed 5-4, everything else was routine," that's enough. Don't interrogate.
 - If the user provides detailed notes, capture the detail. If they're brief, capture what they give and move on. Any close-out is better than no close-out.
 - Roll call votes are the most valuable data point for the Council Dynamics section — encourage the user to include them when they know them, but don't require it.
-- If a prior meeting-prep or agenda-synthesis session log exists for this meeting, reference it to show what the plugin predicted vs. what happened. This builds trust and calibrates future analyses.
+- If a prior meeting-prep session log (full briefing or quick rundown) exists for this meeting, reference it to show what the plugin predicted vs. what happened. This builds trust and calibrates future analyses.
 - Keep government meeting records separate from campaign or personal political notes. The briefing book should capture official actions, public discussion themes, and follow-ups, not electioneering strategy.
 - The close-out should take 5-10 minutes max. If it's taking longer, the user is providing too much detail — that's great, but keep the briefing book entries concise. Store the detail in the session log, keep the meeting record tight.
 
 ## Related Skills
 
-- `meeting-prep` — the primary consumer of close-out data (next meeting's briefing references prior close-outs)
-- `agenda-synthesis` — lighter-weight consumer (flags items that appeared in prior meetings)
+- `meeting-prep` — the primary consumer of close-out data (next meeting's briefing references prior close-outs; its quick-rundown mode also flags items that appeared in prior meetings)
 - `policy-research` — references close-out data when researching topics council has previously considered

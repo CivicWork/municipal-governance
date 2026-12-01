@@ -106,12 +106,21 @@ When using `/municipal-governance:*` commands in this project:
 4. Save policy research outputs to `research/` for future reference
 5. After meetings, use `/municipal-governance:meeting-close-out` and save results to `meeting-notes/`
 6. Store watcher baselines and run logs in the canonical `watchers/*.md` memory files only after reviewing proposed updates
+7. Give the page or section for every dollar figure and key claim, and end each analysis with "What was not checked / not on file"
+
+## Things to ask
+
+- "Quick rundown of this packet: what needs a closer look, with page numbers."
+- "Prep me for the next meeting. I'm undecided on items [X] and [Y]."
+- "Break down this vendor contract: what are we paying for and what should I ask staff?"
+- "Compare how [neighboring city] handled this same contract or policy."
+- "What's open from the last meeting?"
 
 ## Workspace
 
 | Folder | What goes here |
 |--------|---------------|
-| `documents/agendas/` | Agenda packets for meeting-prep and agenda-synthesis |
+| `documents/agendas/` | Agenda packets for meeting-prep (quick rundown or full briefing) |
 | `documents/budgets/` | Budget documents, AFRs, financial reports |
 | `documents/contracts/` | Vendor contracts, amendments, renewal notices, and RFP materials |
 | `documents/ordinances/` | Proposed ordinances under review |
@@ -150,7 +159,11 @@ After creating the workspace:
 >
 > From then on, start your governance work by selecting this project from the "Work in a project" dropdown. Claude will have persistent memory across sessions — it'll remember prior meeting decisions, research, and your preferences.
 >
-> **Quick start:** Drop an agenda packet PDF into `documents/agendas/` and run `/municipal-governance:agenda-synthesis`.
+> **Quick start:** Drop an agenda packet PDF into `documents/agendas/` and run `/municipal-governance:meeting-prep`. Things to try:
+> - "Quick rundown of this packet: what needs a closer look, with page numbers."
+> - "Prep me for the meeting. I'm undecided on items 7 and 12."
+> - "Break down this vendor contract: what are we paying for and what should I ask staff?"
+> - "Compare how a neighboring city handled this same contract."
 
 ### Important Guidelines
 

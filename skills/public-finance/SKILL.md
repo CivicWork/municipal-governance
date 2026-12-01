@@ -10,11 +10,13 @@ description: >
 
 ## State-Specific Requirements
 
-This skill provides general frameworks for municipal finance analysis. **Before providing any fiscal analysis, you MUST read `state-references/{STATE}.md`** (where {STATE} is the state abbreviation from `municipal.local.md`, e.g., `state-references/IL.md` for Illinois). Do not give generic answers when a state reference exists — read it and cite the specific property tax mechanics, budget system options, levy deadlines, audit requirements, and pension landscape details.
+This skill provides general frameworks for municipal finance analysis. Read `state-references/{STATE}.md` before giving fiscal analysis (where {STATE} is the state abbreviation from `municipal.local.md`, e.g., `state-references/IL.md` for Illinois): property tax mechanics, budget system options, levy deadlines, audit requirements, and pension landscape details live there, not in this skill. Do not give generic answers when a state reference exists; read it and cite the specifics from it.
 
 Check the state reference freshness metadata (`last_verified`, `freshness_window_days`, `verified_against`) before relying on levy limits, budget deadlines, audit requirements, pension details, or statutory thresholds. If the reference is missing, stale, or lacks metadata, use it only as background and recommend verification against current statutes, state comptroller/treasurer guidance, finance staff, or municipal attorney review before acting.
 
-**Critical**: Property tax limitation mechanics (e.g., Illinois PTELL limits extensions, not rates), budget system choices, pension funded ratios, and statutory funding deadlines are entirely state-specific. The state reference contains exact thresholds, deadlines, and institutional context that must be applied to any financial analysis.
+Property tax limitation mechanics (for example, whether a cap limits extensions or rates), budget system choices, pension funded ratios, and statutory funding deadlines are entirely state-specific. The state reference contains the exact thresholds, deadlines, and institutional context, so apply them from there in any financial analysis.
+
+Cite a statute or code section only when it is printed in the supplied or retrieved materials or in the state reference, and tag which (for the state reference, include its `last_verified` date). When neither has it, write "confirm the governing statute with the clerk or attorney" in place of a citation; a citation from memory looks exactly like a verified one.
 
 ## Overview
 
@@ -66,7 +68,7 @@ Municipal finance differs significantly from private sector accounting. Understa
 - **Extension**: Actual tax bills sent
 
 **Property Tax Limitations** (vary by state — check `municipal.local.md`):
-- **Levy growth caps**: Limit annual increase in **extensions** (total levy growth, not rates or individual bills) to CPI or fixed percentage — see state reference for exact mechanics, geographic scope, and home rule exemptions (e.g., Illinois PTELL: lesser of 5% or CPI, applies in 39 of 102 counties, home rule exempt)
+- **Levy growth caps**: Limit annual increase in **extensions** (total levy growth, not rates or individual bills) to CPI or fixed percentage — see the state reference for the exact cap, geographic scope, and home rule exemptions (e.g., PTELL in Illinois)
 - **Assessment rollbacks**: Require rate reduction when values increase (e.g., Headlee in MI)
 - **Rate/assessment caps**: Limit rate and assessment growth (e.g., Prop 13 in CA)
 - **Voter approval requirements**: Require referendum for increases (e.g., TABOR in CO)
@@ -142,7 +144,7 @@ Municipal finance differs significantly from private sector accounting. Understa
 
 ### Levy Process
 1. Determine levy amount needed
-2. Apply any limitations (PTELL, etc.)
+2. Apply any levy limitations (see the state reference)
 3. Public hearing (Truth in Taxation)
 4. Adopt levy ordinance
 5. File with county
@@ -152,7 +154,7 @@ Municipal finance differs significantly from private sector accounting. Understa
 ### Truth in Taxation / Public Hearing Requirements
 - Most states require public notice and hearing when the levy exceeds a threshold above the prior year (thresholds vary by state — check `municipal.local.md`)
 - Specific statutory language requirements may apply to the notice
-- Timing requirements vary (typically 14-30 days before levy adoption)
+- Timing requirements vary by state (see the state reference for the exact notice window before levy adoption)
 - Some states require the hearing notice to include the percentage increase
 
 ## Debt
@@ -383,7 +385,7 @@ Check `municipal.local.md` for:
 - Fiscal year (calendar vs. other)
 - General fund size
 - Major revenue sources
-- Tax limitations (PTELL, etc.)
+- Tax limitations (levy caps, etc.)
 - Bond rating
 - Budget adoption timeline
 
@@ -415,30 +417,29 @@ When producing a fiscal analysis, use this structure:
 ## Summary
 [Key findings in 2-3 sentences]
 
-## Source and Confidence Notes
+## Sources
 - Primary fiscal source: [budget / CAFR/ACFR / staff memo / user estimate]
-- State finance reference: [state-reference/XX last_verified YYYY-MM-DD / stale / unavailable]
-- Figures requiring verification: [short list of Medium/Low confidence numbers]
+- State finance reference: [state-reference/XX, last verified YYYY-MM-DD / stale / unavailable]
 
 ## The Numbers
 
 ### Costs
-| Category | One-Time | Annual Ongoing | Confidence / Provenance |
-|----------|----------|----------------|-------------------------|
-| [Item] | $[X] | $[X] | [High/Med/Low; source] |
-| **Total** | **$[X]** | **$[X]/year** | [High/Med/Low; source] |
+| Category | One-Time | Annual Ongoing | Source |
+|----------|----------|----------------|--------|
+| [Item] | $[X] | $[X] | [Source tag, e.g. budget p.N / staff memo p.N] |
+| **Total** | **$[X]** | **$[X]/year** | [arithmetic on the rows above] |
 
 ### Revenues (if applicable)
-| Source | Year 1 | Year 2 | Stabilized | Confidence / Provenance |
-|--------|--------|--------|------------|-------------------------|
-| [Source] | $[X] | $[X] | $[X] | [High/Med/Low; source] |
+| Revenue | Year 1 | Year 2 | Stabilized | Source |
+|---------|--------|--------|------------|--------|
+| [Revenue source] | $[X] | $[X] | $[X] | [Source tag] |
 
 ### Net Fiscal Impact
-| Scenario | Year 1 | Year 5 | Year 10 | Confidence / Provenance |
-|----------|--------|--------|---------|-------------------------|
-| Conservative | $[X] | $[X] | $[X] | [High/Med/Low; source] |
-| Moderate | $[X] | $[X] | $[X] | [High/Med/Low; source] |
-| Optimistic | $[X] | $[X] | $[X] | [High/Med/Low; source] |
+| Scenario | Year 1 | Year 5 | Year 10 | Source |
+|----------|--------|--------|---------|--------|
+| Conservative | $[X] | $[X] | $[X] | [Source tag, or "arithmetic on" the printed figures used] |
+| Moderate | $[X] | $[X] | $[X] | [Source tag] |
+| Optimistic | $[X] | $[X] | $[X] | [Source tag] |
 
 ## Funding Source
 [Where the money comes from]
@@ -465,21 +466,25 @@ When producing a fiscal analysis, use this structure:
 - Peer communities: [If available]
 - Industry standards: [If applicable]
 
-## Confidence / Provenance
-[High/Medium/Low; provenance: source(s); uncertainty: explanation]
-
 ## Recommendations
 - [Financial recommendation or caution]
 
 ## Caveats
 - [Important limitations of analysis]
+
+## What was not checked / not on file
+- [Materials expected and not supplied]
+- [Sources unavailable: code not looked up, state reference stale or missing, web research not available]
+- [Figures above that are this analysis's arithmetic, projection or estimate, not the municipality's printed number]
+- [Questions only staff, the clerk or the attorney can answer]
 ```
 
 ## Quality Standards
 
 - Show your math
 - State assumptions explicitly
-- Include confidence and provenance for key figures, statutory thresholds, peer comparisons, and projections
+- Tag every dollar figure, statutory threshold, peer comparison, and projection with its source (document and page, state reference with its date, or "arithmetic on" the printed figures); do not append a High/Medium/Low self-grade
+- End with "What was not checked / not on file", specific to this analysis
 - Provide ranges, not false precision
 - Note what's not included
 - Be conservative on revenues, realistic on costs

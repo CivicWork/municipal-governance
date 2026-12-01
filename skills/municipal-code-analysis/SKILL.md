@@ -67,6 +67,8 @@ Code sections rarely stand alone. Always check for:
 - Conflict resolution provisions (which section controls when provisions conflict)
 - Related state law requirements
 
+Cite a statute or code section only when it is printed in the supplied or retrieved materials or in the state reference, and tag which (for the state reference, include its `last_verified` date). When neither has it, write "confirm the governing statute with the clerk or attorney" in place of a citation; a citation from memory looks exactly like a verified one.
+
 ### 4. Consider the Hierarchy of Authority
 
 1. **Federal Constitution** - supreme law
@@ -191,7 +193,7 @@ When the `municipal-code` connection is not available:
 - Note the gap explicitly in your analysis
 - Work from uploaded code documents, screenshots, or user-provided section text
 - Suggest the user verify current code provisions via their municipality's code website
-- Cite section numbers based on available information and flag them for verification
+- Cite a section number only when it appears in the uploaded or user-provided text, and list everything else under "What was not checked / not on file"
 
 **Optional and planned connectors** (plugin works without these):
 - `document-management` (optional/configured when authenticated) — staff reports and supporting materials
@@ -228,23 +230,22 @@ When producing a code compliance review, use this structure:
 ## Subject of Review
 [Description of what's being reviewed]
 
-## Source and Confidence Notes
+## Sources
 - Code source: [municipal-code / uploaded code excerpt / municipal website / user-provided citation]
 - Code currency: [current-through date if available / unknown]
-- State reference: [state-reference/XX last_verified YYYY-MM-DD / stale / unavailable]
-- Claims requiring verification: [short list of Medium/Low confidence code or legal conclusions]
+- State reference: [state-reference/XX, last verified YYYY-MM-DD / stale / unavailable]
 
 ## Relevant Code Sections
 
 ### Primary Sections
-| Section | Title | Relevance | Confidence / Provenance |
-|---------|-------|-----------|-------------------------|
-| [X.XX.XXX] | [Title] | [Why relevant] | [High/Med/Low; source] |
+| Section | Title | Relevance | Source |
+|---------|-------|-----------|--------|
+| [X.XX.XXX] | [Title] | [Why relevant] | [Source tag, e.g. municipal-code §X.XX.XXX retrieved this session / uploaded excerpt p.N] |
 
 ### Supporting Sections
-| Section | Title | Relevance | Confidence / Provenance |
-|---------|-------|-----------|-------------------------|
-| [X.XX.XXX] | [Title] | [Why relevant] | [High/Med/Low; source] |
+| Section | Title | Relevance | Source |
+|---------|-------|-----------|--------|
+| [X.XX.XXX] | [Title] | [Why relevant] | [Source tag, e.g. municipal-code §X.XX.XXX retrieved this session / uploaded excerpt p.N] |
 
 ### Definitions (from [Section])
 - **[Term 1]**: [Definition]
@@ -258,10 +259,10 @@ When producing a code compliance review, use this structure:
 - **Home rule considerations**: [If applicable]
 
 ### Requirements
-| Requirement | Code Section | Status | Notes | Confidence / Provenance |
-|-------------|--------------|--------|-------|-------------------------|
-| [Requirement 1] | [Section] | ✅/❌/⚠️ | [Details] | [High/Med/Low; source] |
-| [Requirement 2] | [Section] | ✅/❌/⚠️ | [Details] | [High/Med/Low; source] |
+| Requirement | Code Section | Status | Notes | Source |
+|-------------|--------------|--------|-------|--------|
+| [Requirement 1] | [Section] | ✅/❌/⚠️ | [Details] | [Source tag] |
+| [Requirement 2] | [Section] | ✅/❌/⚠️ | [Details] | [Source tag] |
 
 ### Procedural Requirements
 - [ ] [Requirement 1] - [Section reference]
@@ -294,7 +295,7 @@ When producing a code compliance review, use this structure:
 
 ## Compliance Determination
 
-**Overall Status**: [Compliant / Non-Compliant / Requires Modification] *(Confidence: [High/Medium/Low]; provenance: [source])*
+**Overall Status**: [Compliant / Non-Compliant / Requires Modification] *(Rests on: [source tags for the sections and documents this determination relies on])*
 
 **Conditions for Compliance**:
 1. [Condition 1]
@@ -311,13 +312,20 @@ When producing a code compliance review, use this structure:
 ## Caveats
 - This analysis is based on [code version/date]
 - Complex legal questions should be referred to the municipal attorney
+
+## What was not checked / not on file
+- [Materials expected and not supplied]
+- [Sources unavailable: code not looked up, state reference stale or missing, web research not available]
+- [Claims above that rest on inference or arithmetic, not a printed source]
+- [Questions only staff, the clerk or the attorney can answer]
 ```
 
 ## Quality Standards
 
 - Cite specific section numbers
 - Quote operative language when important
-- Include confidence and provenance for authority, conflict, compliance, and procedural conclusions
+- Tag authority, conflict, compliance, and procedural conclusions with the source they rest on (code section retrieved, uploaded page, state reference with its date); do not append a High/Medium/Low self-grade
+- End with "What was not checked / not on file", specific to this review
 - Note version/date of code reviewed
 - Identify ambiguities honestly
 - Flag items requiring attorney review

@@ -46,17 +46,17 @@ Identify the source for each major number before analyzing it:
 - Staff report or budget memo
 - State comptroller / state financial database
 - User-provided estimate
-- Model inference
+- This analysis's own arithmetic or inference (say so where it is used)
+
+Cite a statute or code section (levy limits, debt limits, budget deadlines) only when it is printed in the supplied or retrieved materials or in the state reference, and tag which. When neither has it, write "confirm the governing statute with the clerk or attorney" in place of a citation, because a citation supplied from memory looks exactly like a verified one.
 
 ### 3. Scope the Analysis
 
-Ask the user what they need before proceeding:
+Infer the analysis mode from the request and the documents supplied, and proceed directly when it is clear. Ask one short question only if the mode can't be inferred and the answer would change what gets produced. Otherwise take the reasonable default and state it in one line at the top ("Treated this as an amendment analysis; say so if you wanted the full budget review").
 
-**"What are you looking at — the full budget, a specific item, an amendment, or a fiscal impact question?"**
+Use this table to infer the mode:
 
-Then confirm depth:
-
-| User says | Analysis mode |
+| Request sounds like | Analysis mode |
 |-----------|--------------|
 | "Walk me through the whole budget" | Full budget review — all sections |
 | "What's going on with the police department budget" | Specific item — focused on one department or line item, skip full budget sections |
@@ -116,7 +116,7 @@ Then confirm depth:
 - Debt capacity
 - Upcoming issuances
 
-For decision-relevant claims, include confidence and provenance inline. Tag fiscal figures, revenue assumptions, fund balance calculations, debt metrics, peer comparisons, and legal/statutory finance constraints with `High/Medium/Low` and concise sources such as `budget p.14`, `AFR`, `staff memo`, `state-reference/IL last_verified 2026-03-01`, `state comptroller`, `web - verify`, or `model inference`.
+Tag each decision-relevant claim with its source. Fiscal figures, revenue assumptions, fund balance calculations, debt metrics, peer comparisons, and legal or statutory finance constraints each carry a short tag naming where the claim can be read: `[budget p.14]`, `[AFR p.22]`, `[staff memo p.2]`, `[state-reference/IL, last verified 2026-03-01]`, `[web: example.gov/page, retrieved 2026-11-30]`, `[municipal.local.md]`, `[arithmetic on p.3 and p.9]` (say it is this analysis's arithmetic, not the city's statement), or `[not in the materials]`. Every dollar figure gets a source tag, and for the figures a decision turns on, quote the document's own words briefly. Do not add High/Medium/Low confidence grades: a grade is a guess about the analysis's own reliability, and the source tag, or the plain statement that there is no source, does the job honestly. Prefer "not stated in the budget document" over filling a field with an estimate.
 
 ### 5. Generate Analysis Report
 
@@ -131,11 +131,10 @@ For decision-relevant claims, include confidence and provenance inline. Tag fisc
 **Budget Year**: [FY]
 **Prepared for**: [Requestor]
 
-## Source and Confidence Notes
+## Sources
 - Primary budget source: [document name/page range]
-- State finance reference: [state-reference/XX last_verified YYYY-MM-DD / stale / unavailable]
+- State finance reference: [state-reference/XX, last verified YYYY-MM-DD / stale / unavailable]
 - Peer data source: [state comptroller / ICMA / uploaded comparison / not available]
-- Numbers requiring verification: [short list of Medium/Low confidence figures]
 
 ---
 
@@ -149,14 +148,14 @@ For decision-relevant claims, include confidence and provenance inline. Tag fisc
 
 ### Key Numbers
 
-| Metric | Amount | Change from PY | Confidence / Provenance |
-|--------|--------|----------------|-------------------------|
-| Total Budget | $[X] | [+/-X%] | [High/Med/Low; source] |
-| General Fund | $[X] | [+/-X%] | [High/Med/Low; source] |
-| Property Tax Levy | $[X] | [+/-X%] | [High/Med/Low; source] |
-| Personnel Costs | $[X] | [+/-X%] | [High/Med/Low; source] |
-| Capital Investment | $[X] | [+/-X%] | [High/Med/Low; source] |
-| Projected Fund Balance | $[X] | [X% of expenditures] | [High/Med/Low; source] |
+| Metric | Amount | Change from PY | Source |
+|--------|--------|----------------|--------|
+| Total Budget | $[X] | [+/-X%] | [budget p.X] |
+| General Fund | $[X] | [+/-X%] | [budget p.X] |
+| Property Tax Levy | $[X] | [+/-X%] | [budget p.X] |
+| Personnel Costs | $[X] | [+/-X%] | [budget p.X] |
+| Capital Investment | $[X] | [+/-X%] | [budget p.X] |
+| Projected Fund Balance | $[X] | [X% of expenditures] | [budget p.X] |
 
 ### Budget by Fund
 
@@ -355,8 +354,14 @@ Note: GFOA's Distinguished Budget Presentation Award underwent a major overhaul 
 
 **Before relying on this analysis for budget decisions:**
 - [ ] Finance director review of key figures and assumptions
-- [ ] Verify any numbers marked Medium or Low confidence against source documents
+- [ ] Verify any numbers tagged as arithmetic, inference, or not in the materials against source documents
 - [ ] For significant fiscal policy changes, consider **PolicyAide multi-agent analysis** to stress-test assumptions through adversarial deliberation
+
+## What was not checked / not on file
+- [Materials expected and not supplied - e.g., prior-year actuals not supplied; budget pages X to Y not provided; staff memo for the amendment not attached]
+- [Sources unavailable - e.g., state reference past its freshness window or missing; peer data not available; web research not available]
+- [Figures above that rest on this analysis's arithmetic or inference rather than a printed source]
+- [Questions only staff, the clerk or the attorney can answer]
 
 ---
 
@@ -373,8 +378,8 @@ Contact Finance Department for clarifications.*
 ## Notes
 
 - Tailor depth to analysis type requested
-- Always note assumptions and their basis
-- Include confidence and provenance for key budget figures, fiscal estimates, state-law constraints, and peer comparisons
+- Note assumptions and their basis
+- Tag key budget figures, fiscal estimates, state-law constraints, and peer comparisons with their source, and close with "What was not checked / not on file"
 - Do not rely on stale or missing state references for levy limits, debt limits, budget deadlines, or state financial-data guidance
 - Flag items that seem unusual or require explanation
 - Compare to prior years for context

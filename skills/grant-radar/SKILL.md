@@ -31,11 +31,13 @@ This watcher is a recurring opportunity filter. It identifies new or approaching
 
 ### 0. Scope the Radar
 
-Ask only what is needed:
+Proceed directly when the request and `watchers/grant-radar.md` make the radar clear. The things that define a radar run, and the default for each when nothing says otherwise:
 
-1. **"What priorities or projects should I watch for?"** - infrastructure, public safety, housing, sustainability, digital services, parks, economic development, or all configured priorities.
-2. **"What funding sources should I include?"** - state, federal, county, MPO/COG, foundation, or uploaded opportunities.
-3. **"What should count as worth an alert?"** - deadline within 60 days, strong priority fit, low match, high award amount, recurring program, or council action needed.
+- **Priorities or projects** - infrastructure, public safety, housing, sustainability, digital services, parks, economic development. Default: the priority areas in the memory file, otherwise the policy priorities in `municipal.local.md`.
+- **Funding sources** - state, federal, county, MPO/COG, foundation, or uploaded opportunities. Default: any uploaded opportunities plus the official sources reachable in this run.
+- **What is worth an alert** - deadline within 60 days, strong priority fit, low match, high award amount, recurring program, or council action needed. Default: all of these.
+
+State the defaults taken in one line at the top of the report. Ask one short question first only if the answer would change the report and can't be inferred from the request, the memory file or `municipal.local.md`.
 
 If the user asks for recurring monitoring, produce a self-contained automation prompt and recommended cadence. Do not subscribe to newsletters, submit forms, contact agencies, or update external trackers without explicit confirmation.
 
@@ -67,7 +69,9 @@ Use official sources where possible:
 - Uploaded NOFOs, newsletters, or staff memos
 - `document-management` when authenticated
 
-If current web/source access is unavailable, work from uploaded materials and mark availability/deadline claims as unverified. Grant deadlines and eligibility rules must come from current source documents before the user relies on them.
+If current web/source access is unavailable, work from uploaded materials and mark availability/deadline claims as unverified. Grant deadlines and eligibility rules come from current source documents before the user relies on them.
+
+Cite a statute or code section only when it is printed in the supplied or retrieved materials or in the state reference, and tag which. When neither has it, write "confirm the governing statute with the clerk or attorney" in place of a citation; a citation from memory looks exactly like a verified one.
 
 ### 4. Compare Against Prior Memory
 
@@ -97,23 +101,23 @@ Use the `intergovernmental-relations` grant go/no-go rubric:
 - Competitiveness
 - Community impact
 
-Classify:
+Classify. Every tier assignment states its reason and its source. The tier word alone does not tell the reader what to do or where to check.
 
-🔴 **Act Now**
+**Act Now**
 - Deadline within 30 days and strong fit
 - Council resolution, match commitment, public hearing, or partner approval needed soon
 - Large award or strategic priority with narrow window
 
-🟡 **Evaluate**
+**Evaluate**
 - Deadline within 31-90 days
 - Good fit but match, staffing, or eligibility needs verification
 - Recurring program worth preparing for next cycle
 
-🟢 **Track**
+**Track**
 - Low fit, long deadline, or information-only opportunity
 - Closed opportunity worth watching for the next cycle
 
-For decision-relevant claims, include confidence and provenance inline. Tag deadlines, eligibility, award amounts, match requirements, scoring, local fit, council-action needs, and compliance burdens with sources such as `NOFO p.3`, `agency grant page`, `Grants.gov`, `state agency`, `state-reference/IL last_verified 2026-03-01`, `strategic plan`, or `model inference`.
+Tag each decision-relevant claim with its source. Deadlines, eligibility, award amounts, match requirements, local fit, council-action needs, and compliance burdens carry a tag such as `[NOFO p.3]`, `[web: agency grant page, retrieved 2026-11-30]`, `[web: Grants.gov listing, retrieved 2026-11-30]`, `[state-reference/IL, last verified 2026-03-01]`, `[strategic plan p.12]`, `[municipal.local.md]`, or `[arithmetic on ...]` for a match or cost figure this analysis computed. Rubric scores are this analysis's judgment, not a measurement: say what each score rests on in its Notes cell, and mark staff-capacity and competitiveness estimates `[not in the materials]` when no source supports them. Do not add High/Medium/Low self-grades; the source tag, or the plain statement that there is no source, does that job.
 
 ### 6. Route Follow-Up
 
@@ -153,29 +157,28 @@ Show the update before writing. Keep the record factual and avoid private person
 **Watch Scope**: [Priorities/projects/sources]
 **Deadline Horizon**: [Dates]
 
-## Source and Confidence Notes
-- Funding sources checked: [official portals / municipal league / uploaded NOFOs / document-management]
+## Sources
+- Funding sources checked: [official portals / municipal league / uploaded NOFOs / document-management, with retrieval date]
 - Standing plan sources: [strategic plan / CIP / none]
-- State reference: [state-reference/XX last_verified YYYY-MM-DD / stale / unavailable]
+- State reference: [state-reference/XX, last verified YYYY-MM-DD / past its freshness window / unavailable]
 - Prior memory source: [watchers/grant-radar.md / prior research / none]
-- Claims requiring verification: [short list]
 
 ---
 
 ## Opportunities
 
-### 🔴 Act Now
+### Act Now
 | Opportunity | Deadline | Fit | Why It Matters | Next Step |
 |-------------|----------|-----|----------------|-----------|
-| [Grant] | [Date] *(Confidence: [High/Medium/Low]; provenance: [source])* | [Score/High] | [Reason] | [Action] |
+| [Grant] | [Date] [source tag] | [Score and what it rests on] | [Reason for the tier] | [Action] |
 
-### 🟡 Evaluate
+### Evaluate
 | Opportunity | Deadline | Fit Question | Suggested Action |
 |-------------|----------|--------------|------------------|
-| [Grant] | [Date] | [Eligibility/match/staffing] | [Action] |
+| [Grant] | [Date] [source tag] | [Eligibility/match/staffing, the reason for the tier] | [Action] |
 
-### 🟢 Track
-- [Opportunity]: [brief status or next cycle]
+### Track
+- [Opportunity]: [brief status or next cycle, and reason] [source tag]
 
 ---
 
@@ -184,10 +187,10 @@ Show the update before writing. Keep the record factual and avoid private person
 ### [Opportunity Name]
 | Factor | Score | Notes |
 |--------|-------|-------|
-| Strategic alignment | [1-5] | [Notes] |
+| Strategic alignment | [1-5] | [Notes with source tag] |
 | Staff capacity | [1-5] | [Notes] |
-| Match affordability | [1-5] | [Notes] |
-| Compliance burden | [1-5] | [Notes] |
+| Match affordability | [1-5] | [Notes with source tag] |
+| Compliance burden | [1-5] | [Notes with source tag] |
 | Sustainability | [1-5] | [Notes] |
 | Competitiveness | [1-5] | [Notes] |
 | Community impact | [1-5] | [Notes] |
@@ -196,7 +199,7 @@ Show the update before writing. Keep the record factual and avoid private person
 ## Upcoming Deadlines
 | Date | Opportunity | Action Needed |
 |------|-------------|---------------|
-| [Date] | [Grant] | [Action] |
+| [Date] [source tag] | [Grant] | [Action] |
 
 ## Recommended Follow-Up
 - [ ] [Verify eligibility with agency/staff]
@@ -223,6 +226,13 @@ Show the update before writing. Keep the record factual and avoid private person
 - [Match requirement or allowable cost]
 - [Council authorization, procurement, or compliance requirement]
 - [Staff capacity or competitiveness estimate]
+
+## What was not checked / not on file
+<!-- Always include. Specific to this run, never boilerplate. Write "Nothing identified" only if that is true after looking. -->
+- [Sources not reachable this run: grant portals, agency pages, municipal league alerts, state reference missing or past its freshness window]
+- [Materials expected and not found: current NOFO, eligibility rules, strategic plan or CIP, budget or match figures]
+- [Deadlines, eligibility, match figures or scores above that rest on inference, a prior-year program or arithmetic, not the current notice]
+- [Questions only staff, finance, the funding agency, the clerk or the attorney can answer]
 ```
 
 ## Recommended Automation Pattern
@@ -236,7 +246,7 @@ Run this radar:
 Automation prompt:
 
 ```text
-Run /municipal-governance:grant-radar for [municipality]. Watch [priority areas/sources] for new, changed, or approaching grant opportunities within [deadline horizon]. Compare against prior radar memory if present. Score opportunities using the grant go/no-go rubric and flag council action, match, eligibility, and compliance needs. Include confidence/provenance and do not submit, subscribe, contact, sync, or write files without confirmation.
+Run /municipal-governance:grant-radar for [municipality]. Watch [priority areas/sources] for new, changed, or approaching grant opportunities within [deadline horizon]. Compare against prior radar memory if present. Score opportunities using the grant go/no-go rubric and flag council action, match, eligibility, and compliance needs. Give each tier assignment its reason, tag each decision-relevant claim with its source, and end with what was not checked or not on file. Do not submit, subscribe, contact, sync, or write files without confirmation.
 ```
 
 ## Skills Referenced

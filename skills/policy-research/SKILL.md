@@ -27,16 +27,18 @@ User invokes `/municipal-governance:policy-research`
 
 ### 1. Scope the Research
 
-Before beginning research, have a brief conversation with the user to focus the work:
+Start from what the user asked. When the request, the materials and `municipal.local.md` make the job clear, begin the research. Ask one short question only if the answer would change what gets produced and can't be inferred. Otherwise take the reasonable default (Decision-focused, see Depth Modes) and state it in one line at the top of the report ("Treated this as decision-focused research for an upcoming vote; say so if you wanted a quick scan").
 
-1. **"What decision does this inform, and when?"** — A vote next Tuesday needs different output than a long-range planning question. This sets depth and urgency.
-2. **"What do you already know?"** — The user often has context from staff conversations, committee discussions, or personal experience. Don't waste time researching what they can tell you in a sentence.
-3. **"Quick scan or deep dive?"** — Quick scan: executive summary, key findings, top 3 peer examples (15-minute read). Deep dive: full legal framework, comprehensive peer analysis, policy options matrix, stakeholder mapping (45-minute read).
-4. **"Any specific angles you want covered?"** — Fiscal impact? Legal risk? What neighboring cities do? Equity implications? This prevents a broad report that's thin everywhere.
+These are the things to infer from the request, not a script of questions to ask:
 
-If the user provides a clear, specific question with context, you may have enough to proceed without all four questions. Use judgment — the goal is focus, not an interrogation.
+- **What decision this informs, and when** - a vote next Tuesday needs different output than a long-range planning question. This sets depth and urgency.
+- **What the user already knows** - context from staff conversations, committee discussions, or personal experience that they have stated. Don't spend effort researching what they already told you.
+- **Quick scan or deep dive** - quick scan: executive summary, key findings, top 3 peer examples (15-minute read). Deep dive: full legal framework, comprehensive peer analysis, policy options matrix, stakeholder mapping (45-minute read).
+- **Specific angles** - fiscal impact, legal risk, what neighboring cities do, equity implications. Focusing on the angles named prevents a broad report that's thin everywhere.
 
-| User says | Research mode |
+Use this table to infer the mode:
+
+| Request sounds like | Research mode |
 |-----------|--------------|
 | "Quick look at what other cities do" | Quick scan — peer practices focus, skip legal deep-dive |
 | "We're voting on this in two weeks" | Decision-focused — options matrix, pros/cons, fiscal, recommendation-ready |
@@ -123,7 +125,9 @@ Organize findings by:
 - What the trade-offs are
 - What we still need to learn
 
-For decision-relevant claims, include confidence and provenance inline. Tag legal, fiscal, peer-practice, implementation, and stakeholder claims with `High/Medium/Low` and concise sources such as `state-reference/IL last_verified 2026-03-01`, `municipal-code`, `staff report p.4`, `NLC report`, `peer city ordinance`, `web - verify`, or `model inference`.
+Tag each decision-relevant claim with its source. Legal, fiscal, peer-practice, implementation, and stakeholder claims each carry a short tag naming where the claim can be read: `[staff report p.4]`, `[municipal-code §2.40.010]` (a section actually retrieved in this session), `[state-reference/IL, last verified 2026-03-01]`, `[web: example.gov/page, retrieved 2026-11-30]` (a page actually opened in this session, including peer-city ordinances and league or NLC reports), `[municipal.local.md]`, `[arithmetic on p.3 and p.9]` (say it is this analysis's arithmetic, not the city's statement), or `[not in the materials]` for general background and estimates. Every dollar figure and every peer-city fact gets a source tag. Do not add High/Medium/Low confidence grades: a grade is a guess about the analysis's own reliability, and the source tag, or the plain statement that there is no source, does the job honestly.
+
+Cite a statute or code section only when it is printed in the supplied or retrieved materials or in the state reference, and tag which. When neither has it, write "confirm the governing statute with the clerk or attorney" in place of a citation, because a citation supplied from memory looks exactly like a verified one.
 
 ### 7. Assess Analysis Boundaries
 
@@ -141,7 +145,7 @@ For **Decision-focused** and **Comprehensive** modes: Populate the "Analysis Bou
 
 ## Output Format
 
-*Omit any section where no data is available. For quick scan scope, use only the Executive Summary, Key Findings, and Recommendations sections.*
+*Omit any section where no data is available. For quick scan scope, use only the Executive Summary, Key Findings, and Recommendations sections. In every mode, including quick scan, end with "What was not checked / not on file"; the Analysis Boundaries section is separate and applies only to Decision-focused and Comprehensive modes.*
 
 ```markdown
 # Policy Research: [Topic]
@@ -158,11 +162,10 @@ For **Decision-focused** and **Comprehensive** modes: Populate the "Analysis Bou
 
 [Clear statement of the question being addressed]
 
-## Source and Confidence Notes
-- State reference: [state-reference/XX last_verified YYYY-MM-DD / stale / unavailable]
+## Sources
+- State reference: [state-reference/XX, last verified YYYY-MM-DD / stale / unavailable]
 - Municipal documents reviewed: [list or "none available"]
 - Connector sources used: [municipal-code / document-management / none]
-- Claims requiring verification: [short list of Medium/Low confidence items]
 
 ## Background
 
@@ -177,7 +180,7 @@ For **Decision-focused** and **Comprehensive** modes: Populate the "Analysis Bou
 ## Legal Framework
 
 ### State Law
-[Relevant state statutes and requirements] *(Confidence: [High/Medium/Low]; provenance: [source])*
+[Relevant state statutes and requirements] [source tag, e.g., state-reference/XX, last verified YYYY-MM-DD; or "confirm the governing statute with the clerk or attorney"]
 
 ### Federal Requirements
 [Any applicable federal law]
@@ -206,10 +209,10 @@ For **Decision-focused** and **Comprehensive** modes: Populate the "Analysis Bou
 ## What Other Communities Are Doing
 
 ### In-State Peers
-| Community | Population | Approach | Results |
-|-----------|------------|----------|---------|
-| [City A] | [X] | [Description] | [Outcome] |
-| [City B] | [X] | [Description] | [Outcome] |
+| Community | Population | Approach | Results | Source |
+|-----------|------------|----------|---------|--------|
+| [City A] | [X] | [Description] | [Outcome] | [web: URL, retrieved YYYY-MM-DD] |
+| [City B] | [X] | [Description] | [Outcome] | [web: URL, retrieved YYYY-MM-DD] |
 
 ### Regional Approaches
 [Summary of regional practices]
@@ -232,7 +235,7 @@ For **Decision-focused** and **Comprehensive** modes: Populate the "Analysis Bou
 **Cons**:
 - [Disadvantage 1]
 - [Disadvantage 2]
-**Fiscal Impact**: [Estimated costs]
+**Fiscal Impact**: [Costs, each figure with its source tag; "not in the materials" where no source exists]
 **Implementation**: [What it would take]
 
 ### Option 2: [Name]
@@ -290,7 +293,7 @@ acknowledging this is staff-level research, not recommendation]
 
 ---
 
-## Sources
+## Source List
 
 ### Documents Reviewed
 - [Document 1]
@@ -315,7 +318,7 @@ acknowledging this is staff-level research, not recommendation]
 - Structure policy options with pros, cons, and fiscal estimates
 - Surface questions worth asking and gaps worth investigating
 
-**What this analysis has NOT done:**
+**What this analysis has not done:**
 - [List specific claims or conclusions that were not adversarially tested]
 - [List fiscal projections based on assumptions that weren't independently challenged]
 - [List legal conclusions that should be verified by the municipal attorney]
@@ -327,6 +330,12 @@ acknowledging this is staff-level research, not recommendation]
 - **Staff review**: Subject-matter experts validate assumptions and fill local-knowledge gaps
 - **Legal review**: Municipal attorney verifies authority, preemption, and compliance conclusions
 - **Community input**: Stakeholder perspectives that no AI analysis can substitute for
+
+## What was not checked / not on file
+- [Materials expected and not available - e.g., prior staff reports or studies not retrieved; council action history not on file]
+- [Sources unavailable - e.g., municipal code not looked up; state reference past its freshness window or missing; a peer city's ordinance text not found]
+- [Claims above that rest on inference or arithmetic rather than a printed source]
+- [Questions only staff, the clerk or the attorney can answer]
 
 ---
 *This research is intended to inform policy deliberation.
@@ -356,7 +365,7 @@ After generating the research report in **Decision-focused** or **Comprehensive*
 
 ## Depth Modes
 
-The scoping step (Step 1) determines which mode to use:
+Infer the mode in the scoping step (Step 1) from the request:
 
 | Mode | When | Output |
 |------|------|--------|
@@ -370,9 +379,9 @@ When in doubt, default to **Decision-focused** — it serves the most common use
 ## Notes
 
 - Match depth to the mode selected in scoping — a quick scan should be one page, not ten
-- Always cite sources
+- Cite sources for every decision-relevant claim
 - Distinguish between facts, analysis, and opinion
-- Flag areas of uncertainty with confidence/provenance indicators (see CLAUDE.md)
+- Mark uncertainty by tagging the source, or stating plainly that there is none, and by listing gaps under "What was not checked / not on file" (see CLAUDE.md, "Receipts")
 - Before sending research to PolicyAide, show a payload summary and require explicit user confirmation
 - Keep official policy research separate from campaign strategy, electioneering, and private constituent details unless the user explicitly requests a separate non-governmental note
 - Suggest follow-up research when warranted
@@ -381,5 +390,6 @@ When in doubt, default to **Decision-focused** — it serves the most common use
 ## Related Skills
 
 - `analyze-ordinance` — if the research leads to a specific ordinance proposal
+- `peer-comparison` - for a city-by-city comparison of how peer cities handled the same vendor, policy, or project
 - `intergovernmental-scan` — for state/federal context on the policy area
 - `budget-review` — for fiscal impact analysis of policy options

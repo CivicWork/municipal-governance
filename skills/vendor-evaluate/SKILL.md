@@ -11,15 +11,7 @@ description: >
 
 # Vendor Evaluate
 
-## State-Specific Requirements
-
-**Before providing procurement guidance, you MUST read `state-references/{STATE}.md`** (where {STATE} is the state abbreviation from `municipal.local.md`, e.g., `state-references/IL.md` for Illinois) for jurisdiction-specific procurement thresholds, competitive bidding requirements, and cooperative purchasing authorities.
-
-Check the state reference freshness metadata (`last_verified`, `freshness_window_days`, `verified_against`) before relying on procurement thresholds or public-records guidance. If the reference is stale, missing, or lacks metadata, treat it as background only and recommend verification against current statutes, local procurement ordinances, or municipal attorney/staff review.
-
-**Key items from state reference**: Competitive bidding dollar thresholds (e.g., Illinois requires competitive bidding above $25,000 for public works per 65 ILCS 5/8-9-1; technology purchases may have different thresholds or more municipal discretion), joint purchasing enabling statutes, cooperative purchasing programs.
-
-Analyze a municipal vendor contract, decompose what's being purchased into component capabilities, assess lock-in risk, and produce a technical feasibility spec for open-source alternatives.
+Analyze a municipal vendor contract or procurement item: make what is being bought legible, break it into component capabilities, assess lock-in, and, where the materials support it, describe what an alternative would take.
 
 ## Trigger
 
@@ -27,31 +19,40 @@ User invokes `/municipal-governance:vendor-evaluate`
 
 ## Inputs
 
-- Vendor contract, staff report, RFP response, or proposal (file upload)
-- Vendor name and product (if not in document)
-- Evaluation context (renewal decision, new procurement, exploratory)
+- Vendor contract, quote, staff report, RFP response, or proposal (file upload, or packet pages)
+- Vendor name and product (if not in the document)
+- What the user is deciding, if they say
+
+## State-Specific Requirements
+
+Read `state-references/{STATE}.md` (the state abbreviation from `municipal.local.md`, e.g. `state-references/IL.md`) before giving procurement guidance: competitive bidding thresholds, cooperative purchasing authority and joint purchasing statutes live there, not in this skill.
+
+Check the state reference's freshness metadata (`last_verified`, `freshness_window_days`, `status`) before relying on a threshold or a public-records point. If the reference is stale, missing, or lacks metadata, treat it as background only and say the point needs verification against current statutes, the local procurement ordinance, or the municipal attorney or purchasing staff.
+
+Cite a bidding threshold, statute or code section only when it is printed in the supplied materials, a code section actually retrieved, or the state reference, and tag which. Otherwise write "confirm the governing threshold with purchasing staff or the attorney". Do not supply a citation or dollar threshold from memory.
 
 ## Workflow
 
-### 0. Scope the Evaluation
+### 0. How to start
 
-Before processing, ask:
+Start from what the user asked and supplied. The situation is usually evident:
 
-1. **"What's the situation — are you evaluating a renewal, a new procurement, or just trying to understand what you're paying for?"**
-   - **Renewal**: Focus on what's changed since signing, what's missing, cost trajectory, and switching feasibility
-   - **New procurement**: Focus on whether the capability can be built rather than bought, and what the contract terms would lock in
-   - **Exploratory**: Focus on making the current cost and capability legible — the user is building understanding, not making an immediate decision
+| The user says or supplies | Evaluation type | Emphasis |
+|-----------|----------------|----------|
+| "We're deciding whether to renew" | Renewal | Cost trajectory, what changed since signing, switching feasibility |
+| "Staff is recommending this vendor", an award on an agenda | New procurement | What is being bought, lock-in terms, how it was procured |
+| "I want to understand this contract", "what did we buy" | Exploratory | Plain-language breakdown, cost per capability, what to watch |
+| "Compare this to what we could build" | Build-vs-buy | Full decomposition and feasibility spec |
 
-2. **"Do you want me to evaluate this against CivicWork's governance frameworks (Verifiability Framework and Trust Stack)?"**
-   - If yes: Include the governance framework overlay section in the output
-   - If no: Skip it — the core analysis is complete without it
+Ask a question first only if the answer would change the evaluation and can't be inferred. Otherwise state the type you chose in one line at the top and proceed.
 
-| User says | Evaluation mode |
-|-----------|----------------|
-| "We're deciding whether to renew" | Renewal — cost trajectory, capability gaps, switching costs, alternatives |
-| "Staff is recommending this vendor" | New procurement — decomposition, build feasibility, lock-in terms |
-| "I just want to understand this contract" | Exploratory — plain-language breakdown, cost per capability, what you're actually getting |
-| "Compare this to what we could build" | Build-vs-buy — full technical decomposition and feasibility spec |
+Include the governance framework overlay (step 9) only when the user asks for it. Don't ask about it up front.
+
+**Match the evaluation to the record.** What can be evaluated depends on what was supplied:
+
+- **Contract or quote in hand**: full evaluation.
+- **Staff memo only, no contract terms**: evaluate what the memo states; mark the terms sections (data ownership, termination, escalation, renewal) as not assessable and list the documents to request.
+- **Agenda line or a mention only** (no memo, contract or quote): do not build a decomposition, cost comparison, lock-in rating or replacement roadmap out of general knowledge about the vendor. Produce a short evaluation: what the record states, with pages; what a decision of this size would normally come with that is missing; the specific questions to ask and documents to request before the vote. A long evaluation built on a two-line record misleads by its length.
 
 ### 1. Load Municipal Context
 
@@ -62,11 +63,9 @@ Check `municipal.local.md` for:
 - Policy priorities related to technology, transparency, or digital services
 - Fiscal impact thresholds for classification
 
-### 2. Load State Reference and Local Procurement Rules
+### 2. Local Procurement Rules
 
-Use the state from `municipal.local.md` to load `state-references/{STATE}.md`, then inspect freshness metadata before applying procurement thresholds, cooperative purchasing authority, public-records implications, or open-meetings guidance.
-
-Also check local procurement ordinances through `municipal-code` when available. If `municipal-code` is unavailable, ask the user for local procurement code excerpts or flag local procurement-rule conclusions as requiring manual verification.
+Apply the state reference as described above. Also check local procurement ordinances through `municipal-code` when available. If `municipal-code` is unavailable, ask the user for local procurement code excerpts or flag local procurement-rule conclusions as requiring manual verification.
 
 ### 3. Contract Parse
 
@@ -115,7 +114,7 @@ Fetch the vendor's public website and any available product documentation to und
 - Client base (how many municipalities? what sizes?)
 - Any public information about outages, complaints, or limitations
 
-Compare the vendor's current marketing claims against what the contract actually delivers. Note any gaps — features the vendor now advertises that aren't in the municipality's contract or deployment. If web research is unavailable, do not infer current product capabilities; mark vendor-current-state findings as unverified.
+Compare the vendor's current marketing claims against what the contract actually delivers. Note any gaps — features the vendor now advertises that aren't in the municipality's contract or deployment. If web research is unavailable, do not infer current product capabilities from memory; say the vendor's current state was not checked and list it in the closing section.
 
 ### 5. Technical Decomposition
 
@@ -144,11 +143,11 @@ For each component rated Low or Medium complexity, produce a technical spec:
 **What it does**: [Plain-language description]
 **Open-source approach**: [Recommended tools/libraries]
 **Integration points**: [What it needs to connect to]
-**Estimated effort**: [Hours or days for initial build]
+**Estimated effort**: [Hours or days for initial build, labeled as an estimate with its assumptions]
 **Maintenance burden**: [Ongoing effort to keep it running]
 **Skill requirements**: [What kind of person could build/maintain this]
 
-**Do NOT scaffold code or produce implementation artifacts.** The plugin recommends — humans decide. The spec should be detailed enough for a technically capable person to evaluate feasibility, but the decision to build belongs to the municipality and its staff.
+Don't scaffold code or produce implementation artifacts. The plugin recommends and people decide. The spec should be detailed enough for a technically capable person to evaluate feasibility, but the decision to build belongs to the municipality and its staff.
 
 Roll up the component specs into an overall build feasibility summary:
 
@@ -158,11 +157,11 @@ Roll up the component specs into an overall build feasibility summary:
 | Ongoing maintenance estimate | [X hours/month] |
 | Skill level required | [Technically capable staff / Developer needed / Specialized expertise] |
 | Key risk | [The hardest part and why] |
-| Confidence / Provenance | [High/Medium/Low; source or basis] |
+| Basis | [What the estimate rests on: contract scope pages, stated assumptions; `[not in the materials]` where it is general background] |
 
 ### 7. Cost Comparison
 
-Present a clear cost comparison across the contract term:
+Present a cost comparison across the contract term. Vendor-side figures come from the contract, quote or memo, each with its page. Build-side figures are this analysis's estimates: express them as effort (person-weeks, hours per month) unless the user or `municipal.local.md` supplies a labor rate, and label any estimated dollar amount as an estimate with the assumptions behind it. Projections beyond the contract term state the escalation assumption and where it came from.
 
 | | Vendor (Contract) | Build (Estimated) | Notes |
 |---|---|---|---|
@@ -172,7 +171,7 @@ Present a clear cost comparison across the contract term:
 | **Total (3-year)** | **$[X]** | **$[X]** | |
 | Year 5 projection | $[X] | $[X] | [Assumes X% vendor escalation] |
 
-**What the cost comparison does NOT capture** (always state these caveats):
+**What the cost comparison does not capture** (state these with the comparison):
 - Staff time redirected from other work during build phase
 - Risk of build delays or scope changes
 - Value of vendor support relationship
@@ -181,9 +180,9 @@ Present a clear cost comparison across the contract term:
 
 ### 8. Lock-In Assessment
 
-Evaluate vendor lock-in using the standard three-tier system:
+Evaluate lock-in in three tiers, named in words. Each rating cites the contract clause or document page that supports it; where the contract was not supplied, say the dimension could not be assessed.
 
-🔴 **Critical Lock-In Concerns**
+**Critical lock-in concerns**
 - No data export capability
 - Vendor claims ownership of usage data or analytics
 - No public API
@@ -191,14 +190,14 @@ Evaluate vendor lock-in using the standard three-tier system:
 - Proprietary data formats with no migration path
 - Early termination penalties exceeding remaining contract value
 
-🟡 **Moderate Lock-In Concerns**
+**Moderate lock-in concerns**
 - Data export available but limited (e.g., CSV only, no API)
 - Vendor controls integration maintenance
 - Switching would require re-implementation of workflows
 - Contract terms favor the vendor on renewal pricing
 - Training investment creates soft switching costs
 
-🟢 **Low Lock-In Risk**
+**Low lock-in risk**
 - Open API with documented data export
 - Standard data formats
 - Reasonable termination provisions
@@ -207,7 +206,7 @@ Evaluate vendor lock-in using the standard three-tier system:
 
 ### 9. Governance Framework Overlay (Optional)
 
-**Include this section only if the user opted in during scoping.**
+Include this section only if the user asked for it.
 
 Evaluate the vendor's product and contract against CivicWork's governance frameworks:
 
@@ -237,13 +236,13 @@ For each layer of the Trust Stack, assess whether the deployment approach meets 
 
 ### 10. Replacement Roadmap
 
-Reference the `vendor-alternatives` skill to identify the software category and produce a replacement roadmap. This section transforms the technical build feasibility spec into plain-language, actionable guidance.
+Use the software-alternatives sections of the `vendor-procurement` skill to identify the software category and produce a replacement roadmap. Many purchases (equipment, vehicles, public-safety hardware bundles, professional services) are not a software category at all; when that is the case say so and omit the roadmap. This section transforms the technical build feasibility spec into plain-language, actionable guidance.
 
-**Step 9a: Classify the software category** — Map the vendor's product to one of the municipal software categories in `vendor-alternatives` (Website/CMS, Document Management, GIS, Constituent Services/311, Agenda Management, Permitting, Meeting Video, Financial/ERP, Code Publishing, Pension Administration). If the product spans multiple categories, address each separately.
+**Step 10a: Classify the software category** — Map the vendor's product to one of the municipal software categories in `vendor-procurement` (Website/CMS, Document Management, GIS, Constituent Services/311, Agenda Management, Permitting, Meeting Video, Financial/ERP, Code Publishing, Pension Administration). If the product spans multiple categories, address each separately.
 
-**Step 9b: Apply the tier** — Based on the category, state the replacement tier (1-4) and what it means for this municipality specifically, calibrated to their IT capacity from `municipal.local.md`.
+**Step 10b: Apply the tier** — Based on the category, state the replacement tier (1-4) and what it means for this municipality specifically, calibrated to their IT capacity from `municipal.local.md`.
 
-**Step 9c: Produce the roadmap** — The roadmap format depends on the tier:
+**Step 10c: Produce the roadmap** — The roadmap format depends on the tier:
 
 **Tier 1 (Deploy and Configure)**: Full replacement roadmap with specific starting point, implementation steps, migration checklist, timeline, and cost estimate.
 
@@ -251,17 +250,23 @@ Reference the `vendor-alternatives` skill to identify the software category and 
 
 **Tier 3 (Build from Scratch)**: Explain why no ready alternative exists. Recommend contract negotiation strategies and suggest watching for community efforts. If the vendor contract has specific pain points, identify which components could be addressed with targeted tools even if the full system can't be replaced.
 
-**Tier 4 (Keep the Vendor)**: State plainly that this is not a good replacement candidate and why. Redirect to contract negotiation: data ownership clauses, export provisions, API access, favorable renewal terms. Reference the lock-in mitigation strategies from `vendor-assessment`.
+**Tier 4 (Keep the Vendor)**: State plainly that this is not a good replacement candidate and why. Redirect to contract negotiation: data ownership clauses, export provisions, API access, favorable renewal terms. Use the lock-in and contract-term sections of `vendor-procurement`.
 
-**Always include the "When to NOT Replace" assessment** — even for Tier 1 categories, there may be reasons to stay with the vendor (staff capacity, migration risk, remaining contract term, integration dependencies). Be honest about these.
+**Include the "When to NOT Replace" assessment** — even for Tier 1 categories, there may be reasons to stay with the vendor (staff capacity, migration risk, remaining contract term, integration dependencies). Be honest about these.
 
 ### 11. Generate Evaluation Report
 
-For decision-relevant claims, include confidence and provenance inline. Tag contract terms, procurement thresholds, cost projections, build estimates, open-source alternative fit, public-records implications, and replacement recommendations with `High/Medium/Low` and a concise source such as `contract p.12`, `staff report`, `state-reference/IL last_verified 2026-03-01`, `municipal-code`, `vendor website`, `GitHub project`, `web - verify`, or `model inference`.
+Follow the Receipts convention in the plugin's `CLAUDE.md`:
+
+- Every dollar figure carries the page, section or clause it was read from: `[quote p.4]`, `[staff memo p.2]`, `[contract §8.3]`. For the figures and terms a decision turns on, quote the document's own words briefly.
+- A figure this analysis computed is tagged as arithmetic with its inputs (`[arithmetic on quote p.3 and p.9]`); an estimate is labeled as an estimate with its assumptions. Neither is presented as the city's or the vendor's number.
+- Contract terms (ownership, export, termination, renewal, escalation) cite the clause. If the clause was not in the materials, write "not in the materials supplied", not a guess at what such contracts usually say.
+- General background about the vendor, the market or open-source options is tagged `[not in the materials]` unless it was read from a web page in this session, in which case give the page and retrieval date.
+- Do not attach High/Medium/Low confidence grades to claims.
 
 ## Output Format
 
-*Omit any section where data is unavailable. For exploratory evaluations, the Executive Summary, Cost Breakdown, Technical Decomposition, and Lock-In Assessment are the priority sections.*
+*Omit any section the materials can't support; say in the closing list why it was omitted. For exploratory evaluations, the Executive Summary, Cost Breakdown, Technical Decomposition, and Lock-In Assessment are the priority sections. When only an agenda line or a mention was supplied, use the short form described under "Match the evaluation to the record": header, Sources, what the record states, questions and documents to request, and the closing list.*
 
 ```markdown
 # Vendor Evaluation: [Vendor Name] — [Product Name]
@@ -272,12 +277,11 @@ For decision-relevant claims, include confidence and provenance inline. Tag cont
 **Evaluation Date**: [Date]
 **Evaluation Type**: [Renewal / New Procurement / Exploratory / Build-vs-Buy]
 
-## Source and Confidence Notes
-- Contract source: [uploaded contract / staff report / RFP]
-- State procurement reference: [state-reference/XX last_verified YYYY-MM-DD / stale / unavailable]
-- Local procurement source: [municipal-code / uploaded code excerpt / not verified]
-- Vendor-current-state sources: [vendor docs / website / not verified]
-- Claims requiring verification: [short list of Medium/Low confidence items]
+## Sources
+- Documents evaluated: [uploaded contract / quote / staff memo / packet pages X-Y]
+- State procurement reference: [state-reference/XX, last verified YYYY-MM-DD / past its freshness window / unavailable]
+- Local procurement source: [municipal-code §X / uploaded code excerpt / not looked up]
+- Vendor's current product information: [pages read, with date / not checked]
 
 ---
 
@@ -287,13 +291,13 @@ For decision-relevant claims, include confidence and provenance inline. Tag cont
 
 ## Overall Assessment
 
-| Dimension | Rating | Summary |
-|-----------|--------|---------|
-| Value for Cost | 🔴/🟡/🟢 | [One sentence] |
-| Lock-In Risk | 🔴/🟡/🟢 | [One sentence] |
-| Technical Complexity | 🔴/🟡/🟢 | [One sentence — how hard is the underlying capability?] |
-| Build Feasibility | 🔴/🟡/🟢 | [One sentence — could this be replicated?] |
-| Data Ownership | 🔴/🟡/🟢 | [One sentence] |
+| Dimension | Finding | Source |
+|-----------|---------|--------|
+| Value for cost | [One sentence] | [pages] |
+| Lock-in risk | [Critical / Moderate / Low / not assessable, and why] | [clause or "contract not supplied"] |
+| Technical complexity | [One sentence: how hard is the underlying capability?] | [pages / not in the materials] |
+| Build feasibility | [One sentence: could this be replicated?] | [pages / not in the materials] |
+| Data ownership | [What the contract says, or "not assessable: contract not supplied"] | [clause] |
 
 ---
 
@@ -301,22 +305,22 @@ For decision-relevant claims, include confidence and provenance inline. Tag cont
 
 ### Cost Breakdown
 
-| Component | Annual Cost | % of Total | What It Is |
-|-----------|------------|------------|------------|
-| [Component 1] | $[X] | [X%] | [Plain-language description] |
-| [Component 2] | $[X] | [X%] | [Plain-language description] |
-| Implementation (Year 1) | $[X] | — | [What this covers] |
-| **Total Year 1** | **$[X]** | | |
-| **Annual Recurring** | **$[X]** | | |
+| Component | Annual Cost | % of Total | What It Is | Source |
+|-----------|------------|------------|------------|--------|
+| [Component 1] | $[X] | [X%] | [Plain-language description] | [quote p.X] |
+| [Component 2] | $[X] | [X%] | [Plain-language description] | [quote p.X] |
+| Implementation (Year 1) | $[X] | — | [What this covers] | [quote p.X] |
+| **Total Year 1** | **$[X]** | | | [page, or arithmetic on pp. X, Y] |
+| **Annual Recurring** | **$[X]** | | | [page, or arithmetic on pp. X, Y] |
 
 ### Price Trajectory
 
-| Year | Cost | Increase |
-|------|------|----------|
-| 1 | $[X] | — |
-| 2 | $[X] | [+X%] |
-| 3 | $[X] | [+X%] |
-| Projected Year 5 | $[X] | [Based on escalation terms] |
+| Year | Cost | Increase | Source |
+|------|------|----------|--------|
+| 1 | $[X] | — | [payment schedule p.X] |
+| 2 | $[X] | [+X%] | [payment schedule p.X] |
+| 3 | $[X] | [+X%] | [payment schedule p.X] |
+| Beyond the term | $[X] | [projection: state the escalation assumption] | [arithmetic; clause the assumption comes from] |
 
 ---
 
@@ -364,7 +368,7 @@ For decision-relevant claims, include confidence and provenance inline. Tag cont
 | Ongoing maintenance | [X hours/month] |
 | Skill level required | [Description] |
 | Key technical risk | [The hardest part] |
-| Confidence / Provenance | [High/Medium/Low; source or basis] |
+| Basis | [What the estimate rests on: contract scope pages, stated assumptions; `[not in the materials]` where it is general background] |
 
 ---
 
@@ -385,16 +389,16 @@ For decision-relevant claims, include confidence and provenance inline. Tag cont
 ## Lock-In Assessment
 
 ### Data Ownership
-[Assessment of data ownership terms] *(Rating: 🔴/🟡/🟢; Confidence: [High/Medium/Low]; provenance: [source])*
+[Assessment of data ownership terms] - [Critical / Moderate / Low / not assessable] [contract clause or page]
 
 ### Data Portability
-[Can you get your data out? In what format?] *(Rating: 🔴/🟡/🟢; Confidence: [High/Medium/Low]; provenance: [source])*
+[Can you get your data out? In what format?] - [Critical / Moderate / Low / not assessable] [contract clause or page]
 
 ### API Access
-[Does the vendor provide an API? Is it documented?] *(Rating: 🔴/🟡/🟢; Confidence: [High/Medium/Low]; provenance: [source])*
+[Does the vendor provide an API? Is it documented?] - [Critical / Moderate / Low / not assessable] [contract clause or page]
 
 ### Contract Terms
-[Renewal, termination, escalation provisions] *(Rating: 🔴/🟡/🟢; Confidence: [High/Medium/Low]; provenance: [source])*
+[Renewal, termination, escalation provisions] - [Critical / Moderate / Low / not assessable] [contract clause or page]
 
 ### Switching Cost Estimate
 [What would it actually take to leave this vendor?]
@@ -402,7 +406,7 @@ For decision-relevant claims, include confidence and provenance inline. Tag cont
 ---
 
 ## Governance Framework Assessment
-<!-- Include only if user opted in during scoping. Otherwise omit this entire section. -->
+<!-- Include only if the user asked for it. Otherwise omit this entire section. -->
 
 ### Verifiability Framework
 
@@ -517,7 +521,7 @@ For decision-relevant claims, include confidence and provenance inline. Tag cont
 
 ## Analysis Boundaries
 
-*This vendor evaluation was produced by a single AI instance.*
+*This vendor evaluation is one AI pass over the materials. These conclusions deserve a second reviewer before anyone acts on them.*
 
 **Items requiring independent verification:**
 - [Specific cost projection and its assumptions]
@@ -530,7 +534,15 @@ For decision-relevant claims, include confidence and provenance inline. Tag cont
 - [ ] Municipal attorney review of data ownership and termination terms
 - [ ] IT staff assessment of build feasibility and maintenance capacity
 - [ ] Finance review of cost comparison assumptions
-- [ ] For complex or high-value contracts, consider **PolicyAide multi-agent analysis** to stress-test the evaluation
+- [ ] For complex or high-value contracts, consider a deeper multi-perspective review (for example PolicyAide) to stress-test the evaluation
+
+## What was not checked / not on file
+
+- [Documents a decision of this size would come with that were not supplied, e.g. "master agreement and terms of service", "cooperative contract pricing", "staff memo"]
+- [Sections above that could not be assessed for that reason]
+- [Sources not available this run, e.g. "vendor's current documentation not checked", "local procurement ordinance not looked up", "state reference past its freshness window"]
+- [Figures above that are this analysis's arithmetic or estimates, not printed in the documents]
+- [Questions only staff, purchasing, or the attorney can answer]
 
 ---
 *This evaluation supports procurement deliberation and does not constitute legal or financial advice.
@@ -540,8 +552,7 @@ Contract terms should be reviewed by the municipal attorney.*
 ## Skills Referenced
 
 **Primary:**
-- `vendor-assessment` — technical decomposition methodology, lock-in evaluation framework, build-vs-buy analysis, governance framework overlay
-- `vendor-alternatives` — municipal software category classification, replacement tier system, open-source alternatives knowledge base, replacement roadmap generation
+- `vendor-procurement` — technical decomposition methodology, lock-in evaluation framework, build-vs-buy analysis, contract term review, municipal software categories, replacement tiers and open-source alternatives
 
 **Secondary:**
 - `public-finance` — cost comparison methodology, fiscal impact classification, contract authority thresholds
@@ -552,19 +563,22 @@ Contract terms should be reviewed by the municipal attorney.*
 ## Notes
 
 - The tone of the evaluation should be educational, not adversarial. The goal is to make what the municipality is paying for *legible*, not to attack the vendor.
-- Never recommend breaking a current contract. If the analysis suggests alternatives are feasible, frame it as information for the next renewal decision.
-- Always include caveats on build estimates — they are estimates, not quotes.
+- Don't recommend breaking a current contract. If the analysis suggests alternatives are feasible, frame it as information for the next renewal decision.
+- Put caveats on build estimates: they are estimates, not quotes.
 - When the vendor's product includes AI/ML components, note what underlying model(s) are used and whether the vendor is model-locked or model-agnostic.
 - Flag any contract terms that would affect FOIA compliance — vendor-held data about public interactions may be subject to public records requirements.
 - Do not rely on stale or missing state references for procurement thresholds, joint purchasing authority, or public-records guidance; mark those conclusions for attorney/staff verification
-- The governance framework overlay is always opt-in. Never include it unless the user requested it.
-- Build feasibility produces specs, not code. The plugin recommends — humans decide.
+- The governance framework overlay is opt-in. Include it only when the user requested it.
+- Build feasibility produces specs, not code. The plugin recommends and people decide.
 - The Replacement Roadmap must be honest about Tier 3/4 categories. Recommending replacement for everything destroys credibility. When the vendor is the right answer, say so and redirect to contract negotiation.
 - Calibrate all recommendations to the municipality's IT capacity from `municipal.local.md`. A replacement that requires a DevOps team is not a real option for a city with one IT generalist.
-- Always recommend starting with a pilot (one department, one workflow) before committing to full migration.
+- Recommend starting with a pilot (one department, one workflow) before committing to full migration.
 
 ## Related Skills
 
 - `budget-review` — for deeper fiscal analysis of the contract's budget impact
+- `peer-comparison` — for how peer cities bought the same product: price, term, procurement path, what their record shows
+- `vendor-renewal-watcher` — to track this contract's notice and renewal dates afterward
 - `policy-research` — for researching how peer communities handle the same capability
+- `civicaide-mcp` — optional: read the packet, payments and votes through CivicAide, if your municipality uses it
 - `intergovernmental-scan` — for state-level procurement requirements or cooperative purchasing programs

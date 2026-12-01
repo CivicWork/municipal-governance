@@ -7,13 +7,13 @@ AI-powered productivity tools for local government elected officials and staff.
 This plugin automates common workflows for municipal elected officials and staff:
 
 - **Ordinance Analysis**: Review proposed ordinances against existing municipal code
-- **Meeting Preparation**: Generate briefings from agenda packets
+- **Meeting Preparation**: From a quick agenda rundown to a full briefing, with packet page references
 - **Policy Research**: Multi-source research with intergovernmental context
 - **Budget Review**: Analyze fiscal impacts and budget items
 - **Constituent Communications**: Draft responses following municipal communication standards
-- **Agenda Synthesis**: Quick-turnaround agenda packet summaries
 - **Intergovernmental Scanning**: Monitor state/federal policy impacts on local government
 - **Vendor Evaluation**: Analyze vendor contracts, decompose deliverables, assess lock-in, and produce build feasibility specs
+- **Peer Comparison**: Put two or more cities' handling of the same contract, policy or project side by side from each city's own record
 - **Meeting Close-Out**: Capture votes, follow-ups, and surprises after meetings for persistent institutional memory
 - **Watcher Workflows**: Monitor agendas, statehouse activity, vendor renewals, grants, and council follow-ups
 
@@ -21,10 +21,12 @@ This plugin automates common workflows for municipal elected officials and staff
 
 Once installed (and optionally configured via `municipal.local.md`), try asking:
 
-- *"Synthesize this agenda packet and flag the items with the biggest fiscal or policy impact, citing packet pages."*
+- *"Quick rundown of this agenda packet: what needs a closer look, with packet pages."*
+- *"Prep me for Wednesday's meeting. I'm undecided on items 7 and 12."*
 - *"Review this proposed ordinance for fiscal impacts, municipal code questions, and prior history."*
 - *"Break down this vendor contract — what are we paying for, what lock-in risks exist, and what should I ask staff before renewal?"*
 - *"Draft a plain-language response to a resident asking about this council item (and flag anything that needs staff confirmation)."*
+- *"The city next door approved a contract with this same vendor. Compare what each city is buying, for how much, and what each council had in front of it."*
 - *"What questions should I confirm with our clerk or city attorney before a public hearing or closed-session motion?"*
 
 ## Quick Start
@@ -32,7 +34,7 @@ Once installed (and optionally configured via `municipal.local.md`), try asking:
 1. **Install** the plugin
 2. **Customize** — Click "Customize plugin settings" to configure your municipality. This creates a local `municipal.local.md` file.
 3. **Create workspace** — Run the **Setup Project** agent to scaffold a Cowork Project folder
-4. **Try it** — Upload an agenda packet and run `/municipal-governance:agenda-synthesis`
+4. **Try it** — Upload an agenda packet and run `/municipal-governance:meeting-prep` (ask for a "quick rundown" if you want the one-page version)
 
 ## Installation
 
@@ -75,7 +77,7 @@ Once installed (and optionally configured via `municipal.local.md`), try asking:
 
    Then point Cowork to it: **"Work in a project" → "+" → "Use an existing folder"** → select the created folder.
 
-3. **(Optional) Configure connectors** — See [Connectors](#connectors) below to enable live municipal code lookup.
+3. **(Optional) Configure connectors** — See [Connectors](#connectors) below to enable live municipal code lookup, document retrieval, or the CivicAide record if your municipality uses CivicAide.
 
 ### Setup (Claude Code CLI)
 
@@ -98,13 +100,13 @@ Watcher memory is meant to be factual, source-tagged, and public-record-adjacent
 | Command | Description |
 |---------|-------------|
 | `/municipal-governance:analyze-ordinance` | Analyze proposed ordinances against municipal code |
-| `/municipal-governance:meeting-prep` | Prepare comprehensive briefings for council/committee meetings |
+| `/municipal-governance:meeting-prep` | Meeting briefings at any depth: a quick agenda rundown, a standard briefing, or a comprehensive one |
 | `/municipal-governance:policy-research` | Multi-source policy research workflow |
-| `/municipal-governance:agenda-synthesis` | Quick synthesis of agenda packets into briefings |
 | `/municipal-governance:constituent-response` | Draft constituent communications |
 | `/municipal-governance:budget-review` | Analyze budget items and fiscal impact |
 | `/municipal-governance:intergovernmental-scan` | Scan state/federal policy impacts |
 | `/municipal-governance:vendor-evaluate` | Evaluate vendor contracts, assess lock-in, and spec open-source alternatives |
+| `/municipal-governance:peer-comparison` | Compare how peer cities handled the same vendor, contract, policy or project, city by city |
 | `/municipal-governance:meeting-close-out` | Record meeting outcomes, follow-ups, and briefing-book updates |
 | `/municipal-governance:agenda-watcher` | Monitor upcoming agendas, packets, addenda, and agenda changes |
 | `/municipal-governance:statehouse-monitor` | Track state/federal bills, mandates, preemption risks, and agency updates |
@@ -133,7 +135,7 @@ The plugin works for **any US municipality**. State references add precision for
 
 ## Skills
 
-The plugin includes 11 domain expertise modules. You don't invoke these directly — Claude activates them automatically based on what you're working on.
+The plugin includes 11 domain expertise modules (25 skills in all: 14 commands plus these 11). You don't invoke these directly — Claude activates them automatically based on what you're working on.
 
 | Skill | What it covers | Example prompt |
 |-------|---------------|----------------|
@@ -146,8 +148,8 @@ The plugin includes 11 domain expertise modules. You don't invoke these directly
 | `open-meetings-foia` | Procedural orientation on OMA and FOIA frameworks + questions for your clerk or city attorney (not a legal compliance checker) | "What should I confirm with our clerk before going into closed session?" |
 | `council-communication` | Staff reports, ordinances vs resolutions, legal drafting, constituent triage | "Should this be an ordinance or a resolution?" |
 | `ethics-conflicts` | Conflicts of interest, recusal procedures, gift rules, financial disclosure | "Do I need to recuse myself from this vote?" |
-| `vendor-assessment` | Vendor lock-in, build-vs-buy, technical decomposition, procurement analysis | "Should we renew this contract or build our own?" |
-| `vendor-alternatives` | Municipal software alternatives, replacement tiers, open-source landscape | "What open-source options exist for agenda management?" |
+| `vendor-procurement` | Vendor lock-in, build-vs-buy, technical decomposition, contract terms, software alternatives and replacement tiers | "Should we renew this contract or build our own?" |
+| `civicaide-mcp` | Optional: how to use the CivicAide record connection, if your municipality uses CivicAide | "What did we pay this vendor last month, and how did the vote go?" |
 
 ## Connectors
 
@@ -157,16 +159,27 @@ The plugin can optionally connect to external data sources via MCP servers. Copy
 |-----------|-------------|----------|
 | `municipal-code` | Search and retrieve municipal code sections (7 tools) | [MunicipalMCP](https://github.com/Skatterbrainz/MunicipalMCP) (Municode API) |
 | `document-management` | Retrieve agenda packets, staff reports, FOIA records, and standing documents when available | Box MCP HTTP endpoint (`https://mcp.box.com`) |
+| `civicaide` | Optional, only if your municipality uses CivicAide: read your city's packets, briefs, minutes, votes, budget book and payments, and other cities' posted public record | CivicAide MCP (`https://app.civicwork.ai/api/mcp`) |
 
-`municipal-code` requires a local MunicipalMCP installation and machine-specific paths in `.mcp.json`. `document-management` is shown in the example as an optional Box MCP endpoint and depends on account access/authentication. Without connectors, commands work with uploaded documents and clearly marked web or model-derived assumptions.
+`municipal-code` requires a local MunicipalMCP installation and machine-specific paths in `.mcp.json`. `document-management` is shown in the example as an optional Box MCP endpoint and depends on account access/authentication. Without connectors, commands work with uploaded documents, and say plainly what they did not have.
+
+### Optional: CivicAide MCP (if your municipality uses CivicAide)
+
+[CivicAide](https://civicwork.ai) is CivicWork's hosted platform. If your municipality uses it and you are a verified member there, you can connect its read-only record to Claude:
+
+1. Add the `civicaide` entry from `.mcp.example.json` to your local `.mcp.json` (or add `https://app.civicwork.ai/api/mcp` as a custom connector in Claude's settings).
+2. Sign in with your CivicAide account when prompted.
+3. Ask Claude what the connection holds for your city. The connection describes itself; the `civicaide-mcp` skill tells Claude how to use it well.
+
+The connection is entirely optional. It is not a public service: someone who is not a verified member of a municipality on CivicAide is refused at sign-in. Nothing in this plugin requires it, every command works from uploaded documents and public sources, and the watcher workflows (agendas, statehouse, vendor renewals, grants, follow-ups) run on their own for any city. Where the connection is present, `peer-comparison` and the other workflows can read the record directly instead of asking you to upload it.
 
 ## How It Works
 
 1. You run a command (e.g., `/municipal-governance:meeting-prep`) and upload a document
-2. Claude asks a few quick scoping questions — what items matter to you, how deep should the analysis go
+2. Claude starts from what you asked. If your request is clear it gets to work, and it asks a question first only when the answer would change what it produces
 3. Claude loads your municipality's configuration from `municipal.local.md` and the applicable state reference from `state-references/`
 4. Relevant skills activate automatically based on the subject matter
-5. You get structured output with attention-priority flags (red/yellow/green), confidence and provenance indicators on key claims, and recommended next steps — matched to the depth you asked for
+5. You get structured output where the items needing attention are named with the reason, dollar figures and other key claims carry the page they were read from, and a closing **What was not checked / not on file** list says what the analysis did not have. No self-graded confidence scores: you get the source, or a plain statement that there isn't one
 6. For high-stakes items, the output includes an **Analysis Boundaries** section — a transparent disclosure of what the analysis can and cannot responsibly conclude as a single AI instance, with specific recommendations for verification (attorney review, staff confirmation, or escalation to PolicyAide's multi-agent deliberation framework)
 
 ### Why Analysis Boundaries Matter

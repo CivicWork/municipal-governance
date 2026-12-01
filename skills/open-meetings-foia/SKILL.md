@@ -17,6 +17,8 @@ Before discussing state-specific procedures, read `state-references/{STATE}.md` 
 
 Violations of open-meetings or public-records laws can void municipal actions or create statutory liability. Always frame guidance here as preparation for staff, clerk, or attorney review — never as a legal determination.
 
+Cite a statute or code section only when it is printed in the supplied or retrieved materials or in the state reference, and tag which (for the state reference, include its `last_verified` date). When neither has it, write "confirm the governing statute with the clerk or attorney" in place of a citation; a citation from memory looks exactly like a verified one. The same applies to the bracketed statute placeholders in the template motions and letters below: fill one only from the state reference or the supplied materials, and otherwise leave the bracket for the clerk, FOIA officer, or attorney to complete.
+
 ## Overview
 
 Transparency is fundamental to democratic governance. Open Meetings Acts and Freedom of Information Acts ensure public access to government deliberations and records. Violations can result in voided actions, penalties, and erosion of public trust.
@@ -32,7 +34,7 @@ Generally, a "meeting" occurs when:
 - Gathers (in person, phone, video, email)
 - To discuss public business
 
-**Important**: Informal gatherings, serial communications, and "walking quorums" can violate the Act even without a formal meeting.
+Informal gatherings, serial communications, and "walking quorums" can violate the Act even without a formal meeting.
 
 ### Notice Requirements
 
@@ -43,7 +45,7 @@ Generally, a "meeting" occurs when:
 - Specific location, date, time
 
 **Special Meetings**:
-- Minimum advance notice (typically 48 hours)
+- Minimum advance notice (48 hours is a common figure, shown only as an illustration; use the exact period from the state reference)
 - Posted at principal office
 - Provided to requesting media
 - May require individual member notification
@@ -85,7 +87,7 @@ Generally, a "meeting" occurs when:
 - Specific employee discipline, performance
 - Hiring (final interviews may be open)
 - Collective bargaining strategy
-- NOT general personnel policies
+- Not general personnel policies
 
 **Litigation**:
 - Pending litigation
@@ -96,7 +98,7 @@ Generally, a "meeting" occurs when:
 **Real Estate**:
 - Acquisition of property
 - Sale/lease negotiations
-- NOT after terms are final
+- Not after terms are final
 
 **Security**:
 - Security procedures
@@ -105,7 +107,7 @@ Generally, a "meeting" occurs when:
 
 **Labor Negotiations**:
 - Collective bargaining strategy
-- NOT ratification votes
+- Not ratification votes
 
 ### Closed Session Procedures
 1. Motion citing specific statutory exception
@@ -114,12 +116,12 @@ Generally, a "meeting" occurs when:
 4. Minutes kept (may be sealed)
 5. Return to open session
 6. Report any action taken
-7. No final action in closed session — verify in state reference; this is an absolute prohibition in many states (e.g., Illinois 5 ILCS 120 §2(e))
+7. No final action in closed session — verify in the state reference, and cite the section only from there; this is an absolute prohibition in many states
 
 ### Closed Session Minutes
 - Required in most states
 - May be kept confidential
-- Periodic review for release — frequency specified in state reference (e.g., Illinois requires semi-annual review per §2.07(c)); this is mandatory, not optional
+- Periodic review for release — the frequency and the governing section are specified in the state reference; this is mandatory, not optional
 - Subject to court review
 
 ## Freedom of Information Act (FOIA)
@@ -154,7 +156,7 @@ Generally includes:
 
 **Deliberative Process**:
 - Pre-decisional recommendations
-- NOT factual information
+- Not factual information
 
 **Other Exemptions**:
 - Trade secrets
@@ -179,7 +181,7 @@ Generally includes:
 - Request extension (if permitted)
 - Narrow overly broad requests
 
-**Timelines** (vary significantly by state):
+**Timelines** (vary significantly by state; the ranges below only illustrate how widely states differ, so use the exact deadlines from the state reference):
 - Acknowledgment: 1-5 days
 - Response: 5-30 days
 - Extensions: varies
@@ -239,14 +241,14 @@ Generally includes:
 Open meetings and public records laws vary by state. Check `municipal.local.md` for your state's specific statute references. Key variables that differ by state:
 
 **Open Meetings:**
-- Notice period requirements — see state reference for exact statutory deadlines (e.g., Illinois requires 48 hours). Do not approximate; get the exact number from the state reference.
+- Notice period requirements — see the state reference for exact statutory deadlines. Do not approximate; get the exact number from the state reference.
 - Whether agenda must be posted with notice
 - Recording requirements (audio, video, or none)
 - Closed session record-keeping requirements (verbatim vs. summary)
 - Frequency of closed session minutes review
 
 **Public Records/FOIA:**
-- Response deadlines (5-10 business days is typical)
+- Response deadlines (5-10 business days is a common range, shown only as an illustration; use the exact deadline from the state reference)
 - Whether commercial/voluminous requests have different timelines
 - Appeal process (attorney general, information commissioner, or court)
 - Fee structures and waivers

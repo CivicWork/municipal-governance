@@ -35,7 +35,7 @@ If `municipal.local.md` has bracket placeholders for name/state, stop and sugges
 
 ### Step 2: Identify the Official
 
-Ask: **"What is your name and role?"** (e.g., "Dustin Good, Council Member")
+Ask: **"What is your name and role?"** (e.g., "Jordan Lee, Council Member")
 
 Cross-reference with the council member list in `municipal.local.md` if available to confirm the match.
 

@@ -29,26 +29,26 @@ Connector configuration is separate. If the user asks to configure MCP tools, di
 
 Start by asking just two things:
 
-**"What's the name and state of your municipality?"** (e.g., "City of Elgin, Illinois")
+**"What's the name and state of your municipality?"** (e.g., "City of Springfield, Illinois")
 
 Once you have the name and state, **attempt to auto-discover as much as possible** before asking more questions. Use web search and available tools to look up:
 
 **Auto-discovery checklist:**
 - [ ] **Municode**: Search `library.municode.com/{state_abbr}` for the municipality. If found, note the slug and URL.
-- [ ] **Legistar**: Try `{municipality}.legistar.com` and common variants (e.g., `cityofelgin`, `elgin`, `elginil`). If found, note the subdomain.
+- [ ] **Legistar**: Try `{municipality}.legistar.com` and common variants (e.g., `cityofspringfield`, `springfield`, `springfieldil`). If found, note the subdomain.
 - [ ] **Population and government type**: Search for the municipality's Wikipedia page or official website — population, government type (council-manager, etc.), and home rule status are usually available.
-- [ ] **State law references**: Based on the state, pre-populate known OMA, FOIA, and ethics statute references (e.g., Illinois: OMA = 5 ILCS 120, FOIA = 5 ILCS 140, Ethics = 5 ILCS 430).
+- [ ] **State law references**: Based on the state, pre-populate the open meetings, public records, and ethics statute references from `state-references/{STATE}.md` when that file exists (for example, the Illinois reference lists them). If there is no state reference for the state, look the act names up on the state legislature's or attorney general's site and mark them for the clerk or attorney to confirm; do not fill them in from memory.
 - [ ] **Council structure**: Check the municipality's official website for governing body name, member count, meeting schedule, and ward/at-large structure.
 
 **Present what you found for confirmation:**
 
-> "Here's what I found for City of Elgin, Illinois:
-> - **Population**: ~115,000
-> - **Government**: Council-Manager, Home Rule
-> - **Council**: 7 members + Mayor, ward-based
-> - **Municipal code**: Municode at library.municode.com/il/elgin
-> - **Agendas**: [not found / found at elgin.legistar.com]
-> - **OMA**: 5 ILCS 120 | **FOIA**: 5 ILCS 140
+> "Here's what I found for [City, State] (each with where I found it):
+> - **Population**: [figure] [source]
+> - **Government**: [form of government, home rule status] [source]
+> - **Council**: [size, mayor, ward or at-large] [source]
+> - **Municipal code**: [provider and URL]
+> - **Agendas**: [not found / found at URL]
+> - **Open meetings / public records acts**: [as listed in the state reference, or "to confirm with the clerk"]
 >
 > Does this look right? I'll fill these in and then ask you about the things I couldn't find."
 

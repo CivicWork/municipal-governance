@@ -31,11 +31,13 @@ This watcher turns `meeting-close-out` notes into a live open-items list. It foc
 
 ### 0. Scope the Tracker
 
-Ask only what is needed:
+Proceed directly when the request, the supplied materials and `watchers/council-follow-up-tracker.md` make the job clear. The things that define a tracker run, and the default for each when nothing says otherwise:
 
-1. **"Which follow-ups should I track?"** - one meeting, all open items, one department/topic, or items due before the next council meeting.
-2. **"What sources should I use?"** - meeting close-out, approved minutes, agenda packets, user notes, or watcher memory.
-3. **"Do you want a status report only, or should I propose updates to the local tracker?"**
+- **Which follow-ups** - one meeting, all open items, one department/topic, or items due before the next council meeting. Default: the meeting whose materials were supplied, otherwise all open items in the memory file.
+- **Sources** - meeting close-out, approved minutes, agenda packets, user notes, or watcher memory. Default: whatever was supplied plus the memory file.
+- **Report only, or report plus a proposed tracker update** - default: a status report, with a proposed update to the local tracker shown for confirmation when a tracker file already exists.
+
+State the defaults taken in one line at the top of the report. Ask one short question first only if the answer would change the report and can't be inferred from the request, the materials, the memory file or `municipal.local.md`.
 
 If the user asks for recurring monitoring, produce a self-contained automation prompt and recommended cadence. Do not contact staff, send reminders, or update external trackers without explicit confirmation.
 
@@ -53,6 +55,8 @@ Read `municipal.local.md` for:
 Read `state-references/{STATE}.md` when interpreting open-meetings, minutes, executive-session, public-records, public-hearing, or procedural compliance requirements.
 
 Check `last_verified`, `freshness_window_days`, and `verified_against`. If stale, missing, or lacking metadata, treat procedural guidance as background only and mark it for clerk or attorney verification.
+
+Cite a statute or code section only when it is printed in the supplied or retrieved materials or in the state reference, and tag which. When neither has it, write "confirm the governing statute with the clerk or attorney" in place of a citation; a citation from memory looks exactly like a verified one.
 
 ### 3. Retrieve Follow-Up Sources
 
@@ -106,21 +110,23 @@ If no prior memory exists, produce a baseline open-items list.
 
 ### 6. Classify Follow-Ups
 
-🔴 **Due / Needs Attention**
+Every tier assignment states its reason and its source. The tier word alone does not tell the reader what to do or where to check.
+
+**Due / Needs Attention**
 - Due before the next meeting or overdue
 - Council direction with no owner or due date
 - Deferred item with public expectation or statutory deadline
 - Follow-up connected to legal, fiscal, public-hearing, grant, vendor, or safety risk
 
-🟡 **Open / Monitor**
+**Open / Monitor**
 - Owner or timeframe exists but not yet due
 - Awaiting staff report, committee return, or external response
 - Needs source verification
 
-🟢 **Closed / Informational**
+**Closed / Informational**
 - Completed, returned to agenda, adopted, denied, withdrawn, or no further action
 
-For decision-relevant claims, include confidence and provenance inline. Tag owners, due dates, vote outcomes, return dates, statutory/procedural deadlines, and status changes with sources such as `meeting-close-out`, `minutes p.2`, `agenda packet p.14`, `watcher log`, `state-reference/IL last_verified 2026-03-01`, or `model inference`.
+Tag each decision-relevant claim with its source. Owners, due dates, vote outcomes, return dates, statutory/procedural deadlines, and status changes carry a tag such as `[meeting-close-out, meeting date]`, `[minutes p.2]`, `[packet p.14]`, `[prior watcher log]`, `[state-reference/IL, last verified 2026-03-01]`, or `[not in the materials]` when a status is inferred and no source states it. Do not add High/Medium/Low self-grades; the source tag, or the plain statement that there is no source, does that job.
 
 ### 7. Route Follow-Up
 
@@ -162,28 +168,27 @@ Show the update before writing. Keep tracker memory factual and public-record-ad
 **Scope**: [All open items / meeting / department / topic]
 **Next Meeting**: [Date if known]
 
-## Source and Confidence Notes
+## Sources
 - Sources reviewed: [meeting-close-out / minutes / agenda packet / watcher log / document-management]
 - Prior memory source: [watchers/council-follow-up-tracker.md / briefing-book.md / none]
-- State reference: [state-reference/XX last_verified YYYY-MM-DD / stale / unavailable]
-- Missing or unverified sources: [list or "none identified"]
+- State reference: [state-reference/XX, last verified YYYY-MM-DD / past its freshness window / unavailable]
 
 ---
 
 ## Open Items
 
-### 🔴 Due / Needs Attention
+### Due / Needs Attention
 | Item | Owner | Due/Return Date | Status | Next Step |
 |------|-------|-----------------|--------|-----------|
-| [Follow-up] | [Owner/unknown] | [Date] *(Confidence: [High/Medium/Low]; provenance: [source])* | [Status] | [Action] |
+| [Follow-up] [source tag] | [Owner/unknown] | [Date] [source tag] | [Status, and the reason for the tier] | [Action] |
 
-### 🟡 Open / Monitor
+### Open / Monitor
 | Item | Owner | Timing | Watch Reason |
 |------|-------|--------|--------------|
-| [Follow-up] | [Owner/unknown] | [Date/window] | [Reason] |
+| [Follow-up] [source tag] | [Owner/unknown] | [Date/window] | [Reason for the tier] |
 
-### 🟢 Closed / Informational
-- [Item]: [Closed/completed/returned/withdrawn] *(Confidence: [High/Medium/Low]; provenance: [source])*
+### Closed / Informational
+- [Item]: [Closed/completed/returned/withdrawn] [source tag]
 
 ---
 
@@ -193,7 +198,7 @@ Show the update before writing. Keep tracker memory factual and public-record-ad
 | [Item] | [Prior] | [Current] | [Source] |
 
 ## Items Appearing on Upcoming Agendas
-- [Item]: [Meeting/date/action expected]
+- [Item]: [Meeting/date/action expected] [source tag]
 
 ## Recommended Follow-Up
 - [ ] [Ask staff for status/date/source]
@@ -223,6 +228,13 @@ Show the update before writing. Keep tracker memory factual and public-record-ad
 - [Owner, due date, or return date not stated in an official source]
 - [Procedural or statutory deadline]
 - [Status inferred from an agenda item rather than confirmed in minutes/staff response]
+
+## What was not checked / not on file
+<!-- Always include. Specific to this run, never boilerplate. Write "Nothing identified" only if that is true after looking. -->
+- [Sources not reachable this run: document repository, project tracker, approved minutes, state reference missing or past its freshness window]
+- [Materials expected and not found: close-out notes, minutes, packet or staff report for a meeting in scope]
+- [Owners, due dates or statuses above that rest on inference, not a printed source]
+- [Questions only staff, the clerk or the attorney can answer]
 ```
 
 ## Recommended Automation Pattern
@@ -236,7 +248,7 @@ Run this tracker:
 Automation prompt:
 
 ```text
-Run /municipal-governance:council-follow-up-tracker for [municipality]. Review watcher memory, meeting notes, close-out records, minutes, and available agenda materials for open public follow-ups, deferred items, staff directives, and promised returns. Compare against prior tracker memory. Flag due, overdue, returning, and closed items with confidence/provenance. Do not contact staff, send reminders, update external trackers, or write local files without confirmation.
+Run /municipal-governance:council-follow-up-tracker for [municipality]. Review watcher memory, meeting notes, close-out records, minutes, and available agenda materials for open public follow-ups, deferred items, staff directives, and promised returns. Compare against prior tracker memory. Flag due, overdue, returning, and closed items, each with its reason and source tag, and end with what was not checked or not on file. Do not contact staff, send reminders, update external trackers, or write local files without confirmation.
 ```
 
 ## Skills Referenced
